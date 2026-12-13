@@ -285,6 +285,35 @@ After running `company-os init`, your repository contains:
 
 ---
 
+## Credits & Acknowledgements
+
+Company OS builds on playbooks and engineering methodologies from the open-source AI agent community.
+
+### Adapted Playbook Sources (MIT & Apache-2.0)
+
+| Repository | License | Adapted Playbooks | Target Suites |
+| --- | --- | ---: | --- |
+| [`obra/superpowers`](https://github.com/obra/superpowers) | MIT | 4 | `core` |
+| [`wshobson/agents`](https://github.com/wshobson/agents) | MIT | 11 | `core`, `eng-architect`, `product-design` |
+| [`aj-geddes/claude-code-bmad-skills`](https://github.com/aj-geddes/claude-code-bmad-skills) | MIT | 2 | `eng-architect`, `product-design` |
+| [`anthropics/knowledge-work-plugins`](https://github.com/anthropics/knowledge-work-plugins) | Apache-2.0 | 22 | `product-design`, `exec-csuite`, `finance-cfo`, `sales-gtm`, `legal-hr-ops` |
+| [`nextlevelbuilder/ui-ux-pro-max-skill`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | 3 | `product-design` |
+| [`coreyhaines31/marketingskills`](https://github.com/coreyhaines31/marketingskills) | MIT | 8 | `marketing-growth` |
+| [`w95/awesome-claude-corporate-skills`](https://github.com/w95/awesome-claude-corporate-skills) | MIT | 6 | `exec-csuite`, `finance-cfo`, `legal-hr-ops` |
+| [`EveryInc/charlie-cfo-skill`](https://github.com/EveryInc/charlie-cfo-skill) | MIT | 2 | `finance-cfo` |
+| [`LeadMagic/gtm-skills`](https://github.com/LeadMagic/gtm-skills) | MIT | 1 | `sales-gtm` |
+| [`gtmagents/gtm-agents`](https://github.com/gtmagents/gtm-agents) | Apache-2.0 | 2 | `sales-gtm` |
+
+### Architectural Inspiration (Concepts Only)
+
+- [`bmad-code-org/BMAD-METHOD`](https://github.com/bmad-code-org/BMAD-METHOD) — interactive setup wizard and structured role-based planning concepts
+- [`Graphify-Labs/graphify`](https://github.com/Graphify-Labs/graphify) — deterministic local codebase knowledge mapping concepts
+- [`vercel-labs/skills`](https://github.com/vercel-labs/skills) — open cross-IDE `SKILL.md` packaging and discovery conventions
+
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for exact pinned upstream commits, copyright statements, modification summaries, and full MIT / Apache-2.0 license texts.
+
+---
+
 ## Development, Releases & License
 
 ```bash
