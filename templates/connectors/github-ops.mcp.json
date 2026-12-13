@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "github-ops": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      },
+      "companyOsMeta": {
+        "readOnlyDefault": true,
+        "recommendedSuites": ["eng-architect", "product-design"],
+        "notes": "Prefer read-only repository scopes unless explicitly approved for issue/PR triage."
+      }
+    }
+  }
+}

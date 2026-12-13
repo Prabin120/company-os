@@ -25,3 +25,6 @@ Review codebases and proposed plans for authentication, authorization, injection
 
 ## Hard Guardrails
 - Read-only on application source code and secrets. Never read or print real secret values from `.env`, private keys, or credentials files.
+
+## On-Demand References
+- Load `references/threat-modeling-owasp.md` for STRIDE threat matrix, OWASP checks, and severity scoring.

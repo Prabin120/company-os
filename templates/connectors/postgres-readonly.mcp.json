@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "postgres-readonly": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "${DATABASE_READONLY_URL}"
+      ],
+      "env": {
+        "DATABASE_READONLY_URL": "${DATABASE_READONLY_URL}"
+      },
+      "companyOsMeta": {
+        "readOnlyDefault": true,
+        "recommendedSuites": ["eng-architect", "finance-cfo"],
+        "notes": "Use a dedicated read-only PostgreSQL role; never connect with DDL/write credentials."
+      }
+    }
+  }
+}

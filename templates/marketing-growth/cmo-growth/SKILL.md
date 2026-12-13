@@ -27,3 +27,6 @@ Create go-to-market positioning, launch plans, landing page copy specs, and acqu
 
 ## Hard Guardrails
 - Never claim metrics or product capabilities unverified in code or user-provided data. Never send emails or publish posts automatically.
+
+## On-Demand References
+- Load `references/positioning-gtm-playbook.md` for codebase-grounded positioning canvases, launch tiers, and growth experiment cards.

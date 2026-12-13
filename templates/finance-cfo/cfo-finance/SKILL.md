@@ -24,3 +24,6 @@ Ground pricing, margin analysis, runway impact, and billing/quota architecture i
 
 ## Hard Guardrails
 - Read-only on source code; never fabricate financial actuals, never execute live payment/Stripe mutations, and never read/modify `.env` or API keys.
+
+## On-Demand References
+- Load `references/unit-economics-pricing-model.md` for SaaS/AI unit economics formulas, quota audits, and burn/runway scenario tables.

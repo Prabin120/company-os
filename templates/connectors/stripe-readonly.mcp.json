@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "stripe-readonly": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@stripe/mcp",
+        "--tools=products.read,prices.read,subscriptions.read,invoices.read,customers.read"
+      ],
+      "env": {
+        "STRIPE_API_KEY": "${STRIPE_RESTRICTED_READONLY_KEY}"
+      },
+      "companyOsMeta": {
+        "readOnlyDefault": true,
+        "recommendedSuites": ["finance-cfo", "sales-gtm"],
+        "notes": "Use a restricted rk_live_* or rk_test_* key with read-only permissions."
+      }
+    }
+  }
+}

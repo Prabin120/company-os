@@ -27,3 +27,6 @@ Design repeatable sales motions, qualification criteria, objection handling, and
 
 ## Hard Guardrails
 - Read-only on source code; never send emails or call external webhooks automatically.
+
+## On-Demand References
+- Load `references/icp-outbound-revops-playbook.md` for ICP mapping, MEDDPICC qualification, PQL triggers, and RevOps funnel stages.

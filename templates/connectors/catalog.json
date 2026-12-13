@@ -1,0 +1,47 @@
+[
+  {
+    "id": "postgres-readonly",
+    "name": "PostgreSQL (Read-Only)",
+    "description": "Read-only Postgres schema and metric inspection for architecture and CFO unit-economics checks.",
+    "suites": ["eng-architect", "finance-cfo"],
+    "readOnlyDefault": true,
+    "requiredEnvVars": ["DATABASE_READONLY_URL"],
+    "templateFile": "postgres-readonly.mcp.json"
+  },
+  {
+    "id": "stripe-readonly",
+    "name": "Stripe (Read-Only)",
+    "description": "Read-only Stripe plans, subscriptions, and invoice telemetry for CFO pricing and Sales GTM checks.",
+    "suites": ["finance-cfo", "sales-gtm"],
+    "readOnlyDefault": true,
+    "requiredEnvVars": ["STRIPE_RESTRICTED_READONLY_KEY"],
+    "templateFile": "stripe-readonly.mcp.json"
+  },
+  {
+    "id": "github-ops",
+    "name": "GitHub Ops (Read/Triage)",
+    "description": "Inspect GitHub PRs, issues, and CI runs via scoped GitHub token.",
+    "suites": ["eng-architect", "product-design"],
+    "readOnlyDefault": true,
+    "requiredEnvVars": ["GITHUB_TOKEN"],
+    "templateFile": "github-ops.mcp.json"
+  },
+  {
+    "id": "analytics-posthog",
+    "name": "PostHog Product Analytics (Read-Only)",
+    "description": "Query funnel conversion and feature adoption metrics for CPO, CMO, and SEO/CRO planning.",
+    "suites": ["product-design", "marketing-growth"],
+    "readOnlyDefault": true,
+    "requiredEnvVars": ["POSTHOG_API_KEY", "POSTHOG_HOST"],
+    "templateFile": "analytics-posthog.mcp.json"
+  },
+  {
+    "id": "crm-hubspot",
+    "name": "HubSpot CRM (Read-Only)",
+    "description": "Read-only pipeline stages, deal velocity, and customer feedback signals for Sales and C-suite planning.",
+    "suites": ["sales-gtm", "exec-csuite"],
+    "readOnlyDefault": true,
+    "requiredEnvVars": ["HUBSPOT_PRIVATE_APP_TOKEN"],
+    "templateFile": "crm-hubspot.mcp.json"
+  }
+]

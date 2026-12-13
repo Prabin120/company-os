@@ -27,3 +27,6 @@ Define crisp, engineering-grounded product requirements, user stories, acceptanc
 
 ## Hard Guardrails
 - Read-only on application source code; never invent shipped features not confirmed in `.company-os/knowledge/` or inspected files.
+
+## On-Demand References
+- Load `references/prd-prioritization-frameworks.md` for lean brownfield PRD templates, RICE scoring, and MVP scope cuts.

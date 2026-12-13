@@ -7,6 +7,13 @@ import {
   scaffoldPlanWorkspace,
 } from "./boardroom.js";
 import { configExists, loadConfig, saveConfig } from "./config.js";
+import {
+  installConnectorTemplate,
+  listConnectorCatalog,
+  listInstalledConnectors,
+  removeConnectorTemplate,
+} from "./connectors.js";
+import { runDoctor } from "./doctor.js";
 import { validateHandoffFile } from "./handoff.js";
 import { runInit } from "./init.js";
 import { mapRepository } from "./mapper.js";
@@ -84,6 +91,12 @@ Planning & Handoff Commands (M2):
     --task <task-id>         Optional task ID
     --specialist <name>      Optional specialist name
   telemetry report           Show token savings, worker split, and cost benchmark
+
+Validation & Connectors (M3/M4):
+  doctor                     Verify cross-IDE sync, zero-token isolation, references, and adapters
+  connectors list            List available read-only MCP connector templates & installed status
+  connectors add <id>        Install optional MCP connector template into .company-os/connectors/
+  connectors remove <id>     Remove installed MCP connector template
 
 Global Options:
   --cwd <dir>                Target repository directory (default: process.cwd())
@@ -658,6 +671,84 @@ export async function runCli(argv: string[]): Promise<number> {
       }
 
       throw new Error(`Unknown telemetry subcommand "${sub}". Use "log" or "report".`);
+    }
+
+    case "doctor": {
+      const report = runDoctor(projectRoot);
+      if (asJson) {
+        printJson(report);
+      } else {
+        process.stdout.write(
+          `Company OS Doctor: ${report.healthy ? "HEALTHY" : "UNHEALTHY"} (vaultSkills: ${report.summary.totalVaultSkills}, references: ${report.summary.totalReferenceFiles}, maxSkillTokens: ${report.summary.maxSkillTokens})\n`,
+        );
+        for (const check of report.checks) {
+          process.stdout.write(
+            `  [${check.status.toUpperCase()}] ${check.id}: ${check.message}\n`,
+          );
+        }
+      }
+      return report.healthy ? 0 : 1;
+    }
+
+    case "connectors": {
+      const sub = rest[0] ?? "list";
+      if (sub === "list") {
+        const catalog = listConnectorCatalog();
+        const installed = new Set(listInstalledConnectors(projectRoot));
+        const items = catalog.map((entry) => ({
+          ...entry,
+          installed: installed.has(entry.id),
+        }));
+        if (asJson) {
+          printJson({ connectors: items });
+        } else {
+          process.stdout.write("Company OS MCP Connectors (Opt-In, Read-Only Defaults)\n");
+          for (const item of items) {
+            process.stdout.write(
+              `  - ${item.id} [${item.installed ? "installed" : "available"}] — ${item.name} (suites: ${item.suites.join(", ")}; env: ${item.requiredEnvVars.join(", ")})\n`,
+            );
+          }
+        }
+        return 0;
+      }
+
+      if (sub === "add") {
+        const connectorId = rest[1];
+        if (!connectorId) {
+          throw new Error("Usage: company-os connectors add <connector-id>");
+        }
+        const added = installConnectorTemplate(projectRoot, connectorId);
+        if (asJson) {
+          printJson(added);
+        } else {
+          process.stdout.write(
+            `Installed connector "${added.id}" -> ${added.destPath}\n  Set env vars: ${added.requiredEnvVars.join(", ")}\n`,
+          );
+        }
+        return 0;
+      }
+
+      if (sub === "remove") {
+        const connectorId = rest[1];
+        if (!connectorId) {
+          throw new Error("Usage: company-os connectors remove <connector-id>");
+        }
+        const removed = removeConnectorTemplate(projectRoot, connectorId);
+        if (asJson) {
+          printJson(removed);
+        } else {
+          process.stdout.write(
+            removed.removed
+              ? `Removed connector "${removed.id}".\n`
+              : `Connector "${removed.id}" was not installed.\n`,
+          );
+        }
+        return 0;
+      }
+
+      throw new Error(
+        `Unknown connectors subcommand "${sub}". Use "list", "add <id>", or "remove <id>".`,
+      );
     }
 
     default:

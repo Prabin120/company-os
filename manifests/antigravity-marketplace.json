@@ -1,0 +1,51 @@
+{
+  "name": "company-os",
+  "displayName": "Company OS — Cross-IDE AI Company Suite",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": "https://github.com/Prabin120/company-os",
+  "description": "Progressive-disclosure AI company departments with 0-token vault toggling, deterministic repo-mapper, disjoint worker execution waves, and deterministic PreToolUse safety guardrails.",
+  "install": {
+    "command": "npx company-os init --ides antigravity",
+    "skillsDir": ".agents/skills",
+    "adapterManifest": ".company-os/adapters/antigravity/plugin.json"
+  },
+  "modelTiers": {
+    "reasoning": [
+      "system-architect",
+      "security-reviewer",
+      "product-strategist",
+      "ui-ux-designer",
+      "cmo-growth",
+      "seo-cro-planner",
+      "ceo-strategist",
+      "cfo-finance",
+      "sales-gtm-lead",
+      "legal-compliance-ops"
+    ],
+    "balanced": ["company-router", "wave-executor"],
+    "fast": ["repo-mapper"]
+  },
+  "safety": {
+    "policyFile": ".company-os/SAFETY_POLICY.md",
+    "defaultApprovalMode": "manual",
+    "preToolUseHookCommand": "npx --no-install company-os safety-hook"
+  },
+  "presets": {
+    "build": ["core", "eng-architect", "product-design"],
+    "launch": ["core", "marketing-growth", "sales-gtm", "product-design"],
+    "board": ["core", "exec-csuite", "finance-cfo", "legal-hr-ops"],
+    "solo-founder": ["core", "eng-architect", "product-design", "marketing-growth", "finance-cfo"],
+    "minimal": ["core"]
+  },
+  "suites": [
+    "core",
+    "eng-architect",
+    "product-design",
+    "marketing-growth",
+    "exec-csuite",
+    "finance-cfo",
+    "sales-gtm",
+    "legal-hr-ops"
+  ]
+}

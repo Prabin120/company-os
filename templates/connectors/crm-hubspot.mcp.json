@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "crm-hubspot": {
+      "command": "npx",
+      "args": ["-y", "@hubspot/mcp-server"],
+      "env": {
+        "PRIVATE_APP_ACCESS_TOKEN": "${HUBSPOT_PRIVATE_APP_TOKEN}"
+      },
+      "companyOsMeta": {
+        "readOnlyDefault": true,
+        "recommendedSuites": ["sales-gtm", "exec-csuite"],
+        "notes": "Grant crm.objects.contacts.read and crm.objects.deals.read scopes only."
+      }
+    }
+  }
+}

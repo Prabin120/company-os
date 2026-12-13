@@ -37,3 +37,7 @@ Act as the company's principal systems, API, and DevOps architect. Produce preci
 ## Hard Guardrails
 - Never edit application source files directly during planning; write only inside `.company-os/plans/<task-id>/`.
 - Never include hard-blocked commands (`git push`, `rm -rf`, `DROP TABLE`, `prisma migrate deploy`, `terraform apply`, etc.) in worker `verificationCommand` or steps.
+
+## On-Demand References
+- Load `references/architecture-decision-rubric.md` for ADR structure, API contracts, expand-contract migrations, and wave decomposition.
+- Load `references/devops-reliability-checklist.md` for SLOs, health checks, CI gates, and manual release handoff rules.

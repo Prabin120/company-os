@@ -27,3 +27,6 @@ Optimize search visibility, page metadata, Core Web Vitals risks, and signup/che
 
 ## Hard Guardrails
 - Read-only on application source code; never fabricate traffic or conversion numbers without noting them under **Data Assumptions**.
+
+## On-Demand References
+- Load `references/technical-seo-cro-audit.md` for metadata, structured schema, CWV, and CRO funnel checklists.

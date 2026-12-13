@@ -52,7 +52,12 @@ export interface IdeDefinition {
   name: string;
   skillsDir: string;
   detectPaths: string[];
-  nativeAdapter: "claude-plugin" | "antigravity" | "none";
+  nativeAdapter:
+    | "claude-plugin"
+    | "antigravity"
+    | "cursor-mdc"
+    | "codex-toml"
+    | "copilot-instructions";
 }
 
 export const SUITES: Record<SuiteId, SuiteDefinition> = {
@@ -206,21 +211,21 @@ export const IDE_DEFINITIONS: Record<IdeTarget, IdeDefinition> = {
     name: "Cursor",
     skillsDir: ".agents/skills",
     detectPaths: [".cursor", ".cursorrules"],
-    nativeAdapter: "none",
+    nativeAdapter: "cursor-mdc",
   },
   codex: {
     id: "codex",
     name: "OpenAI Codex",
     skillsDir: ".agents/skills",
     detectPaths: [".codex", "AGENTS.md"],
-    nativeAdapter: "none",
+    nativeAdapter: "codex-toml",
   },
   copilot: {
     id: "copilot",
     name: "GitHub Copilot",
     skillsDir: ".agents/skills",
     detectPaths: [".github/copilot-instructions.md", ".github/skills", ".github"],
-    nativeAdapter: "none",
+    nativeAdapter: "copilot-instructions",
   },
 };
 

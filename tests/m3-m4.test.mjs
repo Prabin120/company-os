@@ -1,0 +1,314 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+} from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+import {
+  PRESETS,
+  SUITES,
+  getAllPresetIds,
+  getAllSuiteIds,
+} from "../dist/registry.js";
+
+const REPO_ROOT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "..",
+);
+const CLI_PATH = path.join(REPO_ROOT, "dist", "cli.js");
+
+function runCli(args, cwd) {
+  return spawnSync(process.execPath, [CLI_PATH, ...args], {
+    cwd,
+    encoding: "utf8",
+  });
+}
+
+test("M3/M4: 5-IDE adapters generation, cleanup on IDE removal, and deep references/ sync", () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "company-os-m3m4-ides-"));
+  try {
+    // 1. Initialize with all 5 IDEs and solo-founder preset
+    const initAll = runCli(
+      [
+        "init",
+        "--yes",
+        "--preset",
+        "solo-founder",
+        "--ides",
+        "claude-code,antigravity,cursor,codex,copilot",
+        "--skip-map",
+        "--json",
+      ],
+      dir,
+    );
+    assert.equal(initAll.status, 0, initAll.stderr);
+
+    // Check all 5 adapters exist and have expected contents
+    const claudePlugin = path.join(dir, ".claude-plugin", "plugin.json");
+    const agPlugin = path.join(
+      dir,
+      ".company-os",
+      "adapters",
+      "antigravity",
+      "plugin.json",
+    );
+    const cursorMdc = path.join(dir, ".cursor", "rules", "company-os.mdc");
+    const codexToml = path.join(
+      dir,
+      ".company-os",
+      "adapters",
+      "codex",
+      "agents.toml",
+    );
+    const copilotMd = path.join(
+      dir,
+      ".company-os",
+      "adapters",
+      "copilot",
+      "copilot-instructions.md",
+    );
+
+    assert.ok(existsSync(claudePlugin));
+    assert.ok(existsSync(agPlugin));
+    assert.ok(existsSync(cursorMdc));
+    assert.ok(existsSync(codexToml));
+    assert.ok(existsSync(copilotMd));
+
+    assert.match(readFileSync(cursorMdc, "utf8"), /alwaysApply: true/);
+    const codexContent = readFileSync(codexToml, "utf8");
+    assert.match(codexContent, /\[company_os\]/);
+    assert.match(codexContent, /\[agents\."system-architect"\]/);
+    assert.match(codexContent, /\[agents\."cfo-finance"\]/);
+    assert.doesNotMatch(codexContent, /\[agents\."ceo-strategist"\]/);
+    assert.match(readFileSync(copilotMd, "utf8"), /SAFETY_POLICY\.md/);
+
+    // Check all 7 department suites in vault have references/*.md
+    for (const suiteId of getAllSuiteIds()) {
+      if (suiteId === "core") continue;
+      const suiteRefsCount = SUITES[suiteId].skills.reduce((acc, skill) => {
+        const refsDir = path.join(
+          dir,
+          ".company-os",
+          "suites",
+          suiteId,
+          skill,
+          "references",
+        );
+        if (!existsSync(refsDir)) return acc;
+        return acc + readdirSync(refsDir).filter((f) => f.endsWith(".md")).length;
+      }, 0);
+      assert.ok(
+        suiteRefsCount >= 1,
+        `Vault suite ${suiteId} must contain on-demand references/`,
+      );
+    }
+
+    // Enabled suite references synced into active IDE dirs
+    assert.ok(
+      existsSync(
+        path.join(
+          dir,
+          ".claude",
+          "skills",
+          "system-architect",
+          "references",
+          "architecture-decision-rubric.md",
+        ),
+      ),
+    );
+    assert.ok(
+      existsSync(
+        path.join(
+          dir,
+          ".agents",
+          "skills",
+          "cfo-finance",
+          "references",
+          "unit-economics-pricing-model.md",
+        ),
+      ),
+    );
+
+    // Disable finance-cfo -> both SKILL.md and references/ removed from active IDE dirs
+    const disRes = runCli(["disable", "finance-cfo"], dir);
+    assert.equal(disRes.status, 0, disRes.stderr);
+    assert.ok(!existsSync(path.join(dir, ".claude", "skills", "cfo-finance")));
+    assert.ok(!existsSync(path.join(dir, ".agents", "skills", "cfo-finance")));
+
+    // Re-init with fewer IDEs -> removed IDE adapters are cleaned up
+    const initClaudeOnly = runCli(
+      [
+        "init",
+        "--yes",
+        "--preset",
+        "build",
+        "--ides",
+        "claude-code",
+        "--skip-map",
+      ],
+      dir,
+    );
+    assert.equal(initClaudeOnly.status, 0, initClaudeOnly.stderr);
+    assert.ok(existsSync(claudePlugin));
+    assert.ok(!existsSync(agPlugin));
+    assert.ok(!existsSync(cursorMdc));
+    assert.ok(!existsSync(codexToml));
+    assert.ok(!existsSync(copilotMd));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("M3/M4: company-os doctor passes across all 5 presets and verifies references + zero-token sync", () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "company-os-doctor-"));
+  try {
+    mkdirSync(dir, { recursive: true });
+    const initRes = runCli(
+      [
+        "init",
+        "--yes",
+        "--preset",
+        "minimal",
+        "--ides",
+        "claude-code,antigravity,cursor,codex,copilot",
+        "--skip-map",
+      ],
+      dir,
+    );
+    assert.equal(initRes.status, 0, initRes.stderr);
+
+    for (const presetId of getAllPresetIds()) {
+      const presetRes = runCli(["preset", presetId], dir);
+      assert.equal(presetRes.status, 0, presetRes.stderr);
+
+      const doctorRes = runCli(["doctor", "--json"], dir);
+      assert.equal(
+        doctorRes.status,
+        0,
+        `Doctor failed on preset ${presetId}: ${doctorRes.stdout} ${doctorRes.stderr}`,
+      );
+      const report = JSON.parse(doctorRes.stdout);
+      assert.equal(report.healthy, true);
+      assert.deepEqual(report.errors, []);
+      assert.ok(
+        report.summary.totalReferenceFiles >= 11,
+        `Expected >= 11 reference files, got ${report.summary.totalReferenceFiles}`,
+      );
+      assert.equal(report.summary.totalVaultSkills, 13);
+      assert.ok(
+        report.summary.maxSkillTokens <= 700,
+        `Expected maxSkillTokens <= 700, got ${report.summary.maxSkillTokens}`,
+      );
+      // Verify activeSkillsCount matches 2 skill dirs (.claude/skills & .agents/skills) * preset skill count
+      const expectedSkillsPerDir = PRESETS[presetId].suites.reduce(
+        (sum, s) => sum + SUITES[s].skills.length,
+        0,
+      );
+      assert.equal(report.summary.activeSkillsCount, expectedSkillsPerDir * 2);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("M4: optional MCP connectors list, add, doctor check, and remove", () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "company-os-connectors-"));
+  try {
+    assert.equal(
+      runCli(["init", "--yes", "--preset", "build", "--skip-map"], dir).status,
+      0,
+    );
+
+    const list1 = runCli(["connectors", "list", "--json"], dir);
+    assert.equal(list1.status, 0, list1.stderr);
+    const items1 = JSON.parse(list1.stdout).connectors;
+    assert.equal(items1.length, 5);
+    assert.ok(items1.every((c) => c.installed === false));
+
+    const addRes = runCli(["connectors", "add", "stripe-readonly", "--json"], dir);
+    assert.equal(addRes.status, 0, addRes.stderr);
+    const added = JSON.parse(addRes.stdout);
+    assert.equal(added.id, "stripe-readonly");
+    assert.equal(added.readOnlyDefault, true);
+    assert.ok(existsSync(added.destPath));
+
+    const connectorJson = JSON.parse(readFileSync(added.destPath, "utf8"));
+    assert.equal(
+      connectorJson.mcpServers["stripe-readonly"].env.STRIPE_API_KEY,
+      "${STRIPE_RESTRICTED_READONLY_KEY}",
+    );
+
+    // Doctor validates installed connectors have no hardcoded secrets
+    const docRes = runCli(["doctor", "--json"], dir);
+    assert.equal(docRes.status, 0, docRes.stdout);
+    assert.equal(JSON.parse(docRes.stdout).healthy, true);
+
+    const list2 = runCli(["connectors", "list", "--json"], dir);
+    const stripeEntry = JSON.parse(list2.stdout).connectors.find(
+      (c) => c.id === "stripe-readonly",
+    );
+    assert.equal(stripeEntry.installed, true);
+
+    const rmRes = runCli(["connectors", "remove", "stripe-readonly", "--json"], dir);
+    assert.equal(rmRes.status, 0, rmRes.stderr);
+    assert.equal(JSON.parse(rmRes.stdout).removed, true);
+    assert.ok(!existsSync(added.destPath));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("M4: marketplace manifests consistency and npm pack --dry-run verification", () => {
+  const expectedSuites = getAllSuiteIds();
+  const expectedSkills = expectedSuites.flatMap((id) => SUITES[id].skills);
+
+  const claudeManifest = JSON.parse(
+    readFileSync(
+      path.join(REPO_ROOT, "manifests", "claude-code-marketplace.json"),
+      "utf8",
+    ),
+  );
+  const agManifest = JSON.parse(
+    readFileSync(
+      path.join(REPO_ROOT, "manifests", "antigravity-marketplace.json"),
+      "utf8",
+    ),
+  );
+  const skillsSh = JSON.parse(
+    readFileSync(path.join(REPO_ROOT, "manifests", "skills-sh.json"), "utf8"),
+  );
+
+  assert.deepEqual(
+    claudeManifest.suites.map((s) => s.id),
+    expectedSuites,
+  );
+  assert.deepEqual(agManifest.suites, expectedSuites);
+  assert.deepEqual(
+    skillsSh.suites.map((s) => s.id),
+    expectedSuites,
+  );
+  assert.deepEqual(
+    skillsSh.skills.map((s) => s.name),
+    expectedSkills,
+  );
+
+  const packRes = spawnSync("npm", ["pack", "--dry-run"], {
+    cwd: REPO_ROOT,
+    encoding: "utf8",
+  });
+  assert.equal(packRes.status, 0, packRes.stderr);
+  const packOutput = `${packRes.stdout}\n${packRes.stderr}`;
+  assert.match(packOutput, /dist\/cli\.js/);
+  assert.match(packOutput, /templates\//);
+  assert.match(packOutput, /manifests\/skills-sh\.json/);
+  assert.match(packOutput, /LICENSE/);
+  assert.match(packOutput, /README\.md/);
+});

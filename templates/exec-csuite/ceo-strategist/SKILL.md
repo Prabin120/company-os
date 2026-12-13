@@ -27,3 +27,6 @@ Align technical execution, product roadmap, unit economics, and go-to-market seq
 
 ## Hard Guardrails
 - Never bypass safety guardrails or execute unapproved external commitments. Clearly separate verified codebase facts from external market assumptions.
+
+## On-Demand References
+- Load `references/strategy-okr-boardroom.md` for executive decision memos, quarterly OKR cascades, build-vs-buy scoring, and COO readiness checklists.

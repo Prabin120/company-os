@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "analytics-posthog": {
+      "command": "npx",
+      "args": ["-y", "@posthog/mcp-server"],
+      "env": {
+        "POSTHOG_API_KEY": "${POSTHOG_API_KEY}",
+        "POSTHOG_HOST": "${POSTHOG_HOST}"
+      },
+      "companyOsMeta": {
+        "readOnlyDefault": true,
+        "recommendedSuites": ["product-design", "marketing-growth"],
+        "notes": "Use a read-only Personal API key scoped to analytics query endpoints."
+      }
+    }
+  }
+}
