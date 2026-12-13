@@ -1,0 +1,43 @@
+---
+name: wave-executor
+description: Execute an approved .company-os/plans/<task-id>/handoff.json contract wave by wave using isolated worker scopes and verification commands.
+tier: balanced
+read_only_source: false
+---
+
+# Wave Executor
+
+Carry out a validated `.company-os/plans/<task-id>/handoff.json` contract safely, maximizing parallel throughput on disjoint files while honoring safety guardrails.
+
+## Inputs
+- Path to `.company-os/plans/<task-id>/handoff.json` (or `<task-id>`).
+- Explicit user approval confirmation when required (`manual` mode or high-risk flags).
+
+## Pre-Flight Gate
+1. Read `.company-os/SAFETY_POLICY.md` and `.company-os/config.json`.
+2. Run strict contract validation before executing any wave:
+   ```bash
+   npx company-os validate-handoff .company-os/plans/<task-id>/handoff.json --strict
+   ```
+3. Halt immediately if validation fails or if `effectiveApprovalRequired` is true and the user has not explicitly replied `approve`.
+
+## Execution Loop
+For each wave (`1..N`) sequentially:
+1. Within the wave, dispatch each task to an isolated worker (`tier: balanced` or `fast`, matching the task `tier`). Pass ONLY:
+   - The single task spec from `handoff.json`
+   - The task's referenced `.company-os/knowledge/<feature>.md` files
+   - `.company-os/SAFETY_POLICY.md`
+2. Each worker MUST:
+   - Read every target file in `targetFiles` (and any `readOnlyFiles`) before editing.
+   - Edit ONLY files listed in its own `targetFiles` array.
+   - Run its `verificationCommand` and ensure it exits `0`.
+   - Never run hard-blocked commands (even in `auto` mode). If an external/destructive action is needed, stop and output the exact command for the user.
+3. Wait for all tasks in the current wave to finish and pass verification before starting the next wave.
+
+## Post-Execution
+1. Refresh the living codebase map incrementally:
+   ```bash
+   npx company-os map --incremental
+   ```
+2. Log worker telemetry if tracking cost/token usage (`npx company-os telemetry log --type worker ...`).
+3. Report changed files, verification outputs, and any manual commands the user must run.

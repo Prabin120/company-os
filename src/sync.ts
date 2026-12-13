@@ -1,0 +1,361 @@
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { type CompanyOsConfig, getCompanyOsDir } from "./config.js";
+import { HANDOFF_JSON_SCHEMA } from "./handoff.js";
+import {
+  SUITES,
+  type SuiteId,
+  estimateIdleTokens,
+  getAllSuiteIds,
+  resolveActiveSkillDirs,
+} from "./registry.js";
+
+export interface SyncManifest {
+  version: number;
+  updatedAt: string;
+  managedSkillsByDir: Record<string, string[]>;
+  generatedAdapters: string[];
+}
+
+export interface SyncResult {
+  vaultDir: string;
+  vaultSuites: SuiteId[];
+  activeSkillDirs: string[];
+  syncedSkills: string[];
+  removedSkills: string[];
+  generatedAdapters: string[];
+  estimatedIdleTokens: number;
+}
+
+const PACKAGE_VERSION = "0.1.0";
+
+function getTemplatesDir(): string {
+  const thisDir = path.dirname(fileURLToPath(import.meta.url));
+  return path.resolve(thisDir, "..", "templates");
+}
+
+function getManifestPath(projectRoot: string): string {
+  return path.join(getCompanyOsDir(projectRoot), ".sync-manifest.json");
+}
+
+function loadSyncManifest(projectRoot: string): SyncManifest {
+  const manifestPath = getManifestPath(projectRoot);
+  if (!existsSync(manifestPath)) {
+    return {
+      version: 1,
+      updatedAt: "",
+      managedSkillsByDir: {},
+      generatedAdapters: [],
+    };
+  }
+  try {
+    const parsed = JSON.parse(readFileSync(manifestPath, "utf8")) as SyncManifest;
+    return {
+      version: parsed.version ?? 1,
+      updatedAt: parsed.updatedAt ?? "",
+      managedSkillsByDir: parsed.managedSkillsByDir ?? {},
+      generatedAdapters: parsed.generatedAdapters ?? [],
+    };
+  } catch {
+    return {
+      version: 1,
+      updatedAt: "",
+      managedSkillsByDir: {},
+      generatedAdapters: [],
+    };
+  }
+}
+
+function generateCompanyRouterSkill(config: CompanyOsConfig): string {
+  const allSuites = getAllSuiteIds();
+  const enabledSet = new Set<SuiteId>(config.enabledSuites);
+  const dormantSuites = allSuites.filter((id) => !enabledSet.has(id));
+
+  const routingRows = config.enabledSuites
+    .map((suiteId) => {
+      const suite = SUITES[suiteId];
+      const specialists = suite.skills.join(", ");
+      return `| \`${suiteId}\` | ${suite.roles.join(", ")} | \`${specialists}\` |`;
+    })
+    .join("\n");
+
+  const dormantLine =
+    dormantSuites.length > 0
+      ? `Dormant suites (0 idle tokens): ${dormantSuites.join(", ")} — if a request needs one, tell the user to run \`npx company-os enable <suite>\` instead of giving generic advice.`
+      : "Dormant suites (0 idle tokens): none (all suites active).";
+
+  const fastPathRule = config.fastPathBypass
+    ? "Enabled: trivial single-file fixes, typos, or direct lookups bypass specialist planning and execute directly under safety guardrails."
+    : "Disabled: route all edits through a planning specialist and `handoff.json`.";
+
+  return [
+    "---",
+    "name: company-router",
+    "description: Triage incoming requests, apply fast-path bypass for trivial edits, route complex work to enabled department leads, and prompt to enable dormant suites.",
+    "tier: balanced",
+    "read_only_source: true",
+    "---",
+    "",
+    "# Company Router",
+    "",
+    "Route every request to the lowest-cost safe workflow grounded in `.company-os/knowledge/INDEX.md`.",
+    "",
+    "## Inputs",
+    "- User request or goal.",
+    `- Current configuration: approvalMode=\`${config.approvalMode}\`, fastPathBypass=\`${String(config.fastPathBypass)}\`.`,
+    "",
+    "## Active Suites",
+    "| Suite | Roles | Skills |",
+    "| --- | --- | --- |",
+    routingRows,
+    "",
+    "## Dormant Suites",
+    dormantLine,
+    "",
+    "## Triage Decision Tree",
+    `1. **Fast-Path Check**: ${fastPathRule}`,
+    "2. **Codebase Grounding**: Always read `.company-os/knowledge/INDEX.md` before grepping; run `npx company-os map --incremental` if stale.",
+    "3. **Specialist Routing**: Route multi-file engineering, product, design, growth, finance, GTM, or legal work to one matching active planning specialist (`tier: reasoning`).",
+    `4. **Boardroom Limit**: Consulted peer specialists are capped at ${config.boardroom.maxRoundsPerSpecialist} round and <=${config.boardroom.maxBriefWords} words per brief.`,
+    `5. **Execution & Safety Gate**: Workers execute validated \`handoff.json\` contracts under \`.company-os/SAFETY_POLICY.md\` (hard safety guardrails always active; approvalMode=\`${config.approvalMode}\`).`,
+    "",
+  ].join("\n");
+}
+
+function buildClaudePluginManifest(config: CompanyOsConfig): Record<string, unknown> {
+  return {
+    name: "company-os",
+    version: PACKAGE_VERSION,
+    description:
+      "Cross-IDE AI Company Suite with living codebase map, disjoint worker waves, and deterministic PreToolUse safety guardrails.",
+    skills: "./.claude/skills",
+    companyOs: {
+      enabledSuites: config.enabledSuites,
+      approvalMode: config.approvalMode,
+      fastPathBypass: config.fastPathBypass,
+    },
+    hooks: {
+      PreToolUse: [
+        {
+          matcher: "Bash|Edit|Write|MultiEdit",
+          hooks: [
+            {
+              type: "command",
+              command: "npx --no-install company-os safety-hook",
+            },
+          ],
+        },
+      ],
+    },
+  };
+}
+
+function buildAntigravityPluginManifest(
+  config: CompanyOsConfig,
+): Record<string, unknown> {
+  return {
+    name: "company-os",
+    version: PACKAGE_VERSION,
+    description:
+      "Company OS Antigravity adapter with multi-tier routing and deterministic PreToolUse safety hooks.",
+    skillsDir: ".agents/skills",
+    safetyPolicy: ".company-os/SAFETY_POLICY.md",
+    knowledgeIndex: ".company-os/knowledge/INDEX.md",
+    enabledSuites: config.enabledSuites,
+    approvalMode: config.approvalMode,
+    fastPathBypass: config.fastPathBypass,
+    modelTiers: {
+      reasoning: ["system-architect", "security-reviewer", "product-strategist", "ui-ux-designer", "cmo-growth", "seo-cro-planner", "ceo-strategist", "cfo-finance", "sales-gtm-lead", "legal-compliance-ops"],
+      balanced: ["company-router", "wave-executor"],
+      fast: ["repo-mapper"],
+    },
+    hooks: {
+      PreToolUse: [
+        {
+          matcher: "Bash|Edit|Write|MultiEdit",
+          command: "npx --no-install company-os safety-hook",
+        },
+      ],
+    },
+  };
+}
+
+export function syncProject(
+  projectRoot: string,
+  config: CompanyOsConfig,
+): SyncResult {
+  const templatesDir = getTemplatesDir();
+  if (!existsSync(templatesDir)) {
+    throw new Error(`Company OS templates directory not found at ${templatesDir}`);
+  }
+
+  const companyOsDir = getCompanyOsDir(projectRoot);
+  const vaultDir = path.join(companyOsDir, "suites");
+  const prevManifest = loadSyncManifest(projectRoot);
+
+  mkdirSync(companyOsDir, { recursive: true });
+  mkdirSync(vaultDir, { recursive: true });
+
+  // 1. Copy SAFETY_POLICY.md, boardroom templates, and handoff schema into .company-os/
+  cpSync(
+    path.join(templatesDir, "SAFETY_POLICY.md"),
+    path.join(companyOsDir, "SAFETY_POLICY.md"),
+    { force: true },
+  );
+
+  const boardroomSrc = path.join(templatesDir, "boardroom");
+  if (existsSync(boardroomSrc)) {
+    cpSync(boardroomSrc, path.join(companyOsDir, "templates", "boardroom"), {
+      recursive: true,
+      force: true,
+    });
+  }
+
+  const schemasDir = path.join(companyOsDir, "schemas");
+  mkdirSync(schemasDir, { recursive: true });
+  writeFileSync(
+    path.join(schemasDir, "handoff.schema.json"),
+    `${JSON.stringify(HANDOFF_JSON_SCHEMA, null, 2)}\n`,
+    "utf8",
+  );
+
+  // 2. Copy ALL suites into Vault (.company-os/suites/)
+  const allSuites = getAllSuiteIds();
+  for (const suiteId of allSuites) {
+    const srcSuiteDir = path.join(templatesDir, suiteId);
+    const destSuiteDir = path.join(vaultDir, suiteId);
+    if (existsSync(srcSuiteDir)) {
+      cpSync(srcSuiteDir, destSuiteDir, { recursive: true, force: true });
+    }
+  }
+
+  // 3. Dynamically generate company-router inside vault core/
+  const routerDir = path.join(vaultDir, "core", "company-router");
+  mkdirSync(routerDir, { recursive: true });
+  writeFileSync(
+    path.join(routerDir, "SKILL.md"),
+    generateCompanyRouterSkill(config),
+    "utf8",
+  );
+
+  // 4. Determine desired active skills from enabled suites only
+  const desiredSkills: Array<{ suiteId: SuiteId; skillName: string }> = [];
+  const desiredSkillNames = new Set<string>();
+  for (const suiteId of config.enabledSuites) {
+    for (const skillName of SUITES[suiteId].skills) {
+      desiredSkills.push({ suiteId, skillName });
+      desiredSkillNames.add(skillName);
+    }
+  }
+
+  const activeSkillDirs = resolveActiveSkillDirs(config.ides);
+  const activeSkillDirSet = new Set(activeSkillDirs);
+  const removedSkillsSet = new Set<string>();
+
+  // Remove previously managed skills from removed IDE directories or disabled suites
+  for (const [prevDirRel, prevSkills] of Object.entries(
+    prevManifest.managedSkillsByDir,
+  )) {
+    const absPrevDir = path.join(projectRoot, prevDirRel);
+    for (const prevSkillName of prevSkills) {
+      if (!activeSkillDirSet.has(prevDirRel) || !desiredSkillNames.has(prevSkillName)) {
+        const targetSkillDir = path.join(absPrevDir, prevSkillName);
+        if (existsSync(targetSkillDir)) {
+          rmSync(targetSkillDir, { recursive: true, force: true });
+        }
+        removedSkillsSet.add(`${prevDirRel}/${prevSkillName}`);
+      }
+    }
+  }
+
+  // Sync enabled skills into each active IDE skills directory
+  const managedSkillsByDir: Record<string, string[]> = {};
+  for (const relSkillDir of activeSkillDirs) {
+    const absSkillDir = path.join(projectRoot, relSkillDir);
+    mkdirSync(absSkillDir, { recursive: true });
+
+    const syncedNames: string[] = [];
+    for (const { suiteId, skillName } of desiredSkills) {
+      const srcSkill = path.join(vaultDir, suiteId, skillName);
+      const destSkill = path.join(absSkillDir, skillName);
+      if (existsSync(srcSkill)) {
+        rmSync(destSkill, { recursive: true, force: true });
+        cpSync(srcSkill, destSkill, { recursive: true, force: true });
+        syncedNames.push(skillName);
+      }
+    }
+    managedSkillsByDir[relSkillDir] = syncedNames;
+  }
+
+  // 5. Generate native IDE plugin adapters
+  const generatedAdapters: string[] = [];
+  const claudeAdapterPath = path.join(projectRoot, ".claude-plugin", "plugin.json");
+  if (config.ides.includes("claude-code")) {
+    mkdirSync(path.dirname(claudeAdapterPath), { recursive: true });
+    writeFileSync(
+      claudeAdapterPath,
+      `${JSON.stringify(buildClaudePluginManifest(config), null, 2)}\n`,
+      "utf8",
+    );
+    generatedAdapters.push(".claude-plugin/plugin.json");
+  } else if (
+    prevManifest.generatedAdapters.includes(".claude-plugin/plugin.json") &&
+    existsSync(claudeAdapterPath)
+  ) {
+    rmSync(claudeAdapterPath, { force: true });
+  }
+
+  const antigravityAdapterPath = path.join(
+    companyOsDir,
+    "adapters",
+    "antigravity",
+    "plugin.json",
+  );
+  if (config.ides.includes("antigravity")) {
+    mkdirSync(path.dirname(antigravityAdapterPath), { recursive: true });
+    writeFileSync(
+      antigravityAdapterPath,
+      `${JSON.stringify(buildAntigravityPluginManifest(config), null, 2)}\n`,
+      "utf8",
+    );
+    generatedAdapters.push(".company-os/adapters/antigravity/plugin.json");
+  } else if (
+    prevManifest.generatedAdapters.includes(
+      ".company-os/adapters/antigravity/plugin.json",
+    ) &&
+    existsSync(antigravityAdapterPath)
+  ) {
+    rmSync(antigravityAdapterPath, { force: true });
+  }
+
+  // 6. Persist manifest
+  const nextManifest: SyncManifest = {
+    version: 1,
+    updatedAt: new Date().toISOString(),
+    managedSkillsByDir,
+    generatedAdapters,
+  };
+  writeFileSync(
+    getManifestPath(projectRoot),
+    `${JSON.stringify(nextManifest, null, 2)}\n`,
+    "utf8",
+  );
+
+  return {
+    vaultDir,
+    vaultSuites: allSuites,
+    activeSkillDirs,
+    syncedSkills: [...desiredSkillNames],
+    removedSkills: [...removedSkillsSet],
+    generatedAdapters,
+    estimatedIdleTokens: estimateIdleTokens(config.enabledSuites),
+  };
+}

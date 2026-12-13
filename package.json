@@ -1,0 +1,38 @@
+{
+  "name": "company-os",
+  "version": "0.1.0",
+  "description": "Cross-IDE AI Company Suite plugin for planning and execution with progressive-disclosure mapping, bounded boardroom consultation, and 3-layer safety guardrails.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "bin": {
+    "company-os": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "templates",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc && node -e \"import('node:fs').then(fs=>{fs.chmodSync('dist/cli.js',0o755);fs.chmodSync('dist/safety-hook.js',0o755);})\"",
+    "typecheck": "tsc --noEmit",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.8.0"
+  },
+  "keywords": [
+    "ai-agents",
+    "skills",
+    "claude-code",
+    "antigravity",
+    "cursor",
+    "codex",
+    "copilot",
+    "company-os"
+  ]
+}
