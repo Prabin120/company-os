@@ -39,8 +39,7 @@ import {
   generateTelemetryReport,
   logTelemetryEvent,
 } from "./telemetry.js";
-
-const CLI_VERSION = "0.1.0";
+import { PACKAGE_VERSION as CLI_VERSION } from "./version.js";
 
 function printHelp(): void {
   process.stdout.write(`Company OS v${CLI_VERSION} — Cross-IDE AI Company Suite

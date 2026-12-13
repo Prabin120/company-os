@@ -34,6 +34,7 @@
     "build": "tsc && node -e \"import('node:fs').then(fs=>{fs.chmodSync('dist/cli.js',0o755);fs.chmodSync('dist/safety-hook.js',0o755);})\"",
     "typecheck": "tsc --noEmit",
     "prepare": "npm run build",
+    "version": "node scripts/sync-version.mjs && git add manifests/",
     "prepack": "npm run build",
     "verify:pack": "npm run build && npm pack --dry-run",
     "test": "npm run build && node --test tests/*.test.mjs"

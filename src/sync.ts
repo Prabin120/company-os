@@ -18,6 +18,7 @@ import {
   getAllSuiteIds,
   resolveActiveSkillDirs,
 } from "./registry.js";
+import { PACKAGE_VERSION } from "./version.js";
 
 export interface SyncManifest {
   version: number;
@@ -35,8 +36,6 @@ export interface SyncResult {
   generatedAdapters: string[];
   estimatedIdleTokens: number;
 }
-
-const PACKAGE_VERSION = "0.1.0";
 
 function getTemplatesDir(): string {
   const thisDir = path.dirname(fileURLToPath(import.meta.url));

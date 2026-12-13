@@ -334,6 +334,21 @@ test("M4: marketplace manifests consistency and npm pack --dry-run verification"
     readFileSync(path.join(REPO_ROOT, "package.json"), "utf8"),
   );
   assert.equal(pkgJson.name, "@prabin120/company-os");
+  assert.equal(claudeManifest.version, pkgJson.version);
+  assert.equal(agManifest.version, pkgJson.version);
+  assert.equal(skillsSh.version, pkgJson.version);
+
+  const cliVersionRes = runCli(["--version"], REPO_ROOT);
+  assert.equal(cliVersionRes.status, 0, cliVersionRes.stderr);
+  assert.equal(cliVersionRes.stdout.trim(), pkgJson.version);
+
+  const releaseWorkflow = readFileSync(
+    path.join(REPO_ROOT, ".github", "workflows", "release.yml"),
+    "utf8",
+  );
+  assert.match(releaseWorkflow, /id-token:\s*write/);
+  assert.match(releaseWorkflow, /contents:\s*write/);
+  assert.match(releaseWorkflow, /npm publish --access public --provenance/);
 
   const upstream = JSON.parse(
     readFileSync(
