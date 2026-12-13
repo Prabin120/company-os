@@ -14,6 +14,7 @@ import {
   SUITES,
   type SuiteId,
   estimateIdleTokens,
+  getAllSpecialistNames,
   getAllSuiteIds,
   resolveActiveSkillDirs,
 } from "./registry.js";
@@ -89,7 +90,7 @@ function generateCompanyRouterSkill(config: CompanyOsConfig): string {
 
   const dormantLine =
     dormantSuites.length > 0
-      ? `Dormant suites (0 idle tokens): ${dormantSuites.join(", ")} — if a request needs one, tell the user to run \`npx company-os enable <suite>\` instead of giving generic advice.`
+      ? `Dormant suites (0 idle tokens): ${dormantSuites.join(", ")} — if a request needs one, tell the user to run \`npx @prabin120/company-os enable <suite>\` instead of giving generic advice.`
       : "Dormant suites (0 idle tokens): none (all suites active).";
 
   const fastPathRule = config.fastPathBypass
@@ -173,7 +174,7 @@ function buildAntigravityPluginManifest(
     approvalMode: config.approvalMode,
     fastPathBypass: config.fastPathBypass,
     modelTiers: {
-      reasoning: ["system-architect", "security-reviewer", "product-strategist", "ui-ux-designer", "cmo-growth", "seo-cro-planner", "ceo-strategist", "cfo-finance", "sales-gtm-lead", "legal-compliance-ops"],
+      reasoning: getAllSpecialistNames(),
       balanced: ["company-router", "wave-executor"],
       fast: ["repo-mapper"],
     },
@@ -205,7 +206,7 @@ function buildCursorRuleMdc(config: CompanyOsConfig): string {
     "- **Codebase Knowledge First**: Read `.company-os/knowledge/INDEX.md` before grepping; load only 1-2 relevant `<feature>.md` files.",
     `- **Routing & Execution**: Start from \`.agents/skills/company-router/SKILL.md\` (approvalMode=\`${config.approvalMode}\`, fastPathBypass=\`${String(config.fastPathBypass)}\`).`,
     `- **Enabled Suites**: ${config.enabledSuites.join(", ")}.`,
-    `- **Dormant Suites (0 idle tokens)**: ${dormantSuites.length > 0 ? dormantSuites.join(", ") : "none"} — prompt user to run \`npx company-os enable <suite>\` if needed.`,
+    `- **Dormant Suites (0 idle tokens)**: ${dormantSuites.length > 0 ? dormantSuites.join(", ") : "none"} — prompt user to run \`npx @prabin120/company-os enable <suite>\` if needed.`,
     "",
   ].join("\n");
 }
@@ -273,7 +274,7 @@ function buildCopilotInstructions(config: CompanyOsConfig): string {
     "2. **Progressive Discovery**: Read `.company-os/knowledge/INDEX.md` first, then open only 1-2 relevant `.company-os/knowledge/<feature>.md` files.",
     `3. **Router & Skills**: Discover enabled skills in \`.agents/skills/\` starting with \`company-router\` (approvalMode=\`${config.approvalMode}\`, fastPathBypass=\`${String(config.fastPathBypass)}\`).`,
     `4. **Active Suites**: ${config.enabledSuites.join(", ")}.`,
-    `5. **Dormant Suites (0 idle tokens)**: ${dormantSuites.length > 0 ? dormantSuites.join(", ") : "none"} — ask the user to run \`npx company-os enable <suite>\` rather than improvising out-of-scope advice.`,
+    `5. **Dormant Suites (0 idle tokens)**: ${dormantSuites.length > 0 ? dormantSuites.join(", ") : "none"} — ask the user to run \`npx @prabin120/company-os enable <suite>\` rather than improvising out-of-scope advice.`,
     "",
   ].join("\n");
 }
@@ -334,6 +335,15 @@ export function syncProject(
     `${JSON.stringify(HANDOFF_JSON_SCHEMA, null, 2)}\n`,
     "utf8",
   );
+
+  const upstreamSourcesSrc = path.join(templatesDir, "UPSTREAM_SOURCES.json");
+  if (existsSync(upstreamSourcesSrc)) {
+    cpSync(
+      upstreamSourcesSrc,
+      path.join(companyOsDir, "UPSTREAM_SOURCES.json"),
+      { force: true },
+    );
+  }
 
   // 2. Copy ALL suites into Vault (.company-os/suites/)
   const allSuites = getAllSuiteIds();

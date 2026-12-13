@@ -1,0 +1,621 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-13T15:57:14.940Z",
+  "allowedLicenses": [
+    "MIT",
+    "Apache-2.0"
+  ],
+  "totalFiles": 61,
+  "sources": [
+    {
+      "repo": "obra/superpowers",
+      "license": "MIT",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "sourcePath": "skills/writing-plans/SKILL.md",
+      "destPath": "templates/core/wave-executor/references/superpowers-writing-plans.md",
+      "suite": "core",
+      "skill": "wave-executor",
+      "bytes": 11323
+    },
+    {
+      "repo": "obra/superpowers",
+      "license": "MIT",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "sourcePath": "skills/subagent-driven-development/SKILL.md",
+      "destPath": "templates/core/wave-executor/references/superpowers-subagent-dev.md",
+      "suite": "core",
+      "skill": "wave-executor",
+      "bytes": 20995
+    },
+    {
+      "repo": "obra/superpowers",
+      "license": "MIT",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "sourcePath": "skills/verification-before-completion/SKILL.md",
+      "destPath": "templates/core/wave-executor/references/superpowers-verification-gate.md",
+      "suite": "core",
+      "skill": "wave-executor",
+      "bytes": 4521
+    },
+    {
+      "repo": "obra/superpowers",
+      "license": "MIT",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "sourcePath": "skills/systematic-debugging/SKILL.md",
+      "destPath": "templates/core/wave-executor/references/superpowers-systematic-debugging.md",
+      "suite": "core",
+      "skill": "wave-executor",
+      "bytes": 10545
+    },
+    {
+      "repo": "wshobson/agents",
+      "license": "MIT",
+      "commit": "36715e2bc3094d584612ec4cf91d290bfb526ac8",
+      "sourcePath": "plugins/agent-teams/skills/parallel-feature-development/SKILL.md",
+      "destPath": "templates/core/wave-executor/references/wshobson-parallel-feature-dev.md",
+      "suite": "core",
+      "skill": "wave-executor",
+      "bytes": 7145
+    },
+    {
+      "repo": "wshobson/agents",
+      "license": "MIT",
+      "commit": "36715e2bc3094d584612ec4cf91d290bfb526ac8",
+      "sourcePath": "plugins/backend-development/skills/architecture-patterns/SKILL.md",
+      "destPath": "templates/eng-architect/system-architect/references/wshobson-architecture-patterns.md",
+      "suite": "eng-architect",
+      "skill": "system-architect",
+      "bytes": 8681
+    },
+    {
+      "repo": "wshobson/agents",
+      "license": "MIT",
+      "commit": "36715e2bc3094d584612ec4cf91d290bfb526ac8",
+      "sourcePath": "plugins/backend-development/skills/api-design-principles/SKILL.md",
+      "destPath": "templates/eng-architect/system-architect/references/wshobson-api-design-principles.md",
+      "suite": "eng-architect",
+      "skill": "system-architect",
+      "bytes": 4499
+    },
+    {
+      "repo": "wshobson/agents",
+      "license": "MIT",
+      "commit": "36715e2bc3094d584612ec4cf91d290bfb526ac8",
+      "sourcePath": "plugins/documentation-generation/skills/architecture-decision-records/SKILL.md",
+      "destPath": "templates/eng-architect/system-architect/references/wshobson-adr-guide.md",
+      "suite": "eng-architect",
+      "skill": "system-architect",
+      "bytes": 5922
+    },
+    {
+      "repo": "aj-geddes/claude-code-bmad-skills",
+      "license": "MIT",
+      "commit": "27dca0e28960f4bb2db474837a14122ae83ab160",
+      "sourcePath": "bmad-planning-orchestrator/skills/bmad-architecture/SKILL.md",
+      "destPath": "templates/eng-architect/system-architect/references/bmad-architecture-workflow.md",
+      "suite": "eng-architect",
+      "skill": "system-architect",
+      "bytes": 7634
+    },
+    {
+      "repo": "wshobson/agents",
+      "license": "MIT",
+      "commit": "36715e2bc3094d584612ec4cf91d290bfb526ac8",
+      "sourcePath": "plugins/security-scanning/skills/stride-analysis-patterns/SKILL.md",
+      "destPath": "templates/eng-architect/security-reviewer/references/wshobson-stride-analysis.md",
+      "suite": "eng-architect",
+      "skill": "security-reviewer",
+      "bytes": 3396
+    },
+    {
+      "repo": "wshobson/agents",
+      "license": "MIT",
+      "commit": "36715e2bc3094d584612ec4cf91d290bfb526ac8",
+      "sourcePath": "plugins/security-scanning/skills/security-requirement-extraction/SKILL.md",
+      "destPath": "templates/eng-architect/security-reviewer/references/wshobson-security-requirements.md",
+      "suite": "eng-architect",
+      "skill": "security-reviewer",
+      "bytes": 3457
+    },
+    {
+      "repo": "wshobson/agents",
+      "license": "MIT",
+      "commit": "36715e2bc3094d584612ec4cf91d290bfb526ac8",
+      "sourcePath": "plugins/security-scanning/skills/threat-mitigation-mapping/SKILL.md",
+      "destPath": "templates/eng-architect/security-reviewer/references/wshobson-threat-mitigation.md",
+      "suite": "eng-architect",
+      "skill": "security-reviewer",
+      "bytes": 4278
+    },
+    {
+      "repo": "wshobson/agents",
+      "license": "MIT",
+      "commit": "36715e2bc3094d584612ec4cf91d290bfb526ac8",
+      "sourcePath": "plugins/cicd-automation/skills/deployment-pipeline-design/SKILL.md",
+      "destPath": "templates/eng-architect/devops-lead/references/wshobson-deployment-pipelines.md",
+      "suite": "eng-architect",
+      "skill": "devops-lead",
+      "bytes": 6328
+    },
+    {
+      "repo": "wshobson/agents",
+      "license": "MIT",
+      "commit": "36715e2bc3094d584612ec4cf91d290bfb526ac8",
+      "sourcePath": "plugins/observability-monitoring/skills/slo-implementation/SKILL.md",
+      "destPath": "templates/eng-architect/devops-lead/references/wshobson-slo-implementation.md",
+      "suite": "eng-architect",
+      "skill": "devops-lead",
+      "bytes": 9027
+    },
+    {
+      "repo": "wshobson/agents",
+      "license": "MIT",
+      "commit": "36715e2bc3094d584612ec4cf91d290bfb526ac8",
+      "sourcePath": "plugins/cloud-infrastructure/skills/cost-optimization/SKILL.md",
+      "destPath": "templates/eng-architect/devops-lead/references/wshobson-cloud-cost-optimization.md",
+      "suite": "eng-architect",
+      "skill": "devops-lead",
+      "bytes": 7707
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "sourcePath": "product-management/skills/write-spec/SKILL.md",
+      "destPath": "templates/product-design/product-strategist/references/anthropic-write-spec.md",
+      "suite": "product-design",
+      "skill": "product-strategist",
+      "bytes": 13151
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "sourcePath": "product-management/skills/roadmap-update/SKILL.md",
+      "destPath": "templates/product-design/product-strategist/references/anthropic-roadmap-update.md",
+      "suite": "product-design",
+      "skill": "product-strategist",
+      "bytes": 13219
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "sourcePath": "product-management/skills/synthesize-research/SKILL.md",
+      "destPath": "templates/product-design/product-strategist/references/anthropic-synthesize-research.md",
+      "suite": "product-design",
+      "skill": "product-strategist",
+      "bytes": 16927
+    },
+    {
+      "repo": "aj-geddes/claude-code-bmad-skills",
+      "license": "MIT",
+      "commit": "27dca0e28960f4bb2db474837a14122ae83ab160",
+      "sourcePath": "bmad-planning-orchestrator/skills/bmad-prd/SKILL.md",
+      "destPath": "templates/product-design/product-strategist/references/bmad-prd-workflow.md",
+      "suite": "product-design",
+      "skill": "product-strategist",
+      "bytes": 7290
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "license": "MIT",
+      "commit": "dc798091282c826f85948d65968ac75492e62b9d",
+      "sourcePath": ".claude/skills/design-system/SKILL.md",
+      "destPath": "templates/product-design/ui-ux-designer/references/uiux-design-system.md",
+      "suite": "product-design",
+      "skill": "ui-ux-designer",
+      "bytes": 8209
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "license": "MIT",
+      "commit": "dc798091282c826f85948d65968ac75492e62b9d",
+      "sourcePath": ".claude/skills/design-system/references/states-and-variants.md",
+      "destPath": "templates/product-design/ui-ux-designer/references/uiux-states-and-variants.md",
+      "suite": "product-design",
+      "skill": "ui-ux-designer",
+      "bytes": 5988
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "license": "MIT",
+      "commit": "dc798091282c826f85948d65968ac75492e62b9d",
+      "sourcePath": ".claude/skills/ui-styling/SKILL.md",
+      "destPath": "templates/product-design/ui-ux-designer/references/uiux-styling-guidelines.md",
+      "suite": "product-design",
+      "skill": "ui-ux-designer",
+      "bytes": 11486
+    },
+    {
+      "repo": "wshobson/agents",
+      "license": "MIT",
+      "commit": "36715e2bc3094d584612ec4cf91d290bfb526ac8",
+      "sourcePath": "plugins/accessibility-compliance/skills/wcag-audit-patterns/SKILL.md",
+      "destPath": "templates/product-design/ui-ux-designer/references/wshobson-wcag-audit.md",
+      "suite": "product-design",
+      "skill": "ui-ux-designer",
+      "bytes": 3836
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "license": "MIT",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "sourcePath": "skills/product-marketing/SKILL.md",
+      "destPath": "templates/marketing-growth/cmo-growth/references/marketingskills-product-marketing.md",
+      "suite": "marketing-growth",
+      "skill": "cmo-growth",
+      "bytes": 16634
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "license": "MIT",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "sourcePath": "skills/launch/SKILL.md",
+      "destPath": "templates/marketing-growth/cmo-growth/references/marketingskills-launch-strategy.md",
+      "suite": "marketing-growth",
+      "skill": "cmo-growth",
+      "bytes": 16308
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "license": "MIT",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "sourcePath": "skills/copywriting/SKILL.md",
+      "destPath": "templates/marketing-growth/cmo-growth/references/marketingskills-copywriting.md",
+      "suite": "marketing-growth",
+      "skill": "cmo-growth",
+      "bytes": 19213
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "license": "MIT",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "sourcePath": "skills/pricing/SKILL.md",
+      "destPath": "templates/marketing-growth/cmo-growth/references/marketingskills-pricing-strategy.md",
+      "suite": "marketing-growth",
+      "skill": "cmo-growth",
+      "bytes": 14010
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "license": "MIT",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "sourcePath": "skills/seo-audit/SKILL.md",
+      "destPath": "templates/marketing-growth/seo-cro-planner/references/marketingskills-seo-audit.md",
+      "suite": "marketing-growth",
+      "skill": "seo-cro-planner",
+      "bytes": 13683
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "license": "MIT",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "sourcePath": "skills/cro/SKILL.md",
+      "destPath": "templates/marketing-growth/seo-cro-planner/references/marketingskills-cro.md",
+      "suite": "marketing-growth",
+      "skill": "seo-cro-planner",
+      "bytes": 8392
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "license": "MIT",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "sourcePath": "skills/signup/SKILL.md",
+      "destPath": "templates/marketing-growth/seo-cro-planner/references/marketingskills-signup-cro.md",
+      "suite": "marketing-growth",
+      "skill": "seo-cro-planner",
+      "bytes": 11802
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "license": "MIT",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "sourcePath": "skills/schema/SKILL.md",
+      "destPath": "templates/marketing-growth/seo-cro-planner/references/marketingskills-schema-markup.md",
+      "suite": "marketing-growth",
+      "skill": "seo-cro-planner",
+      "bytes": 7676
+    },
+    {
+      "repo": "w95/awesome-claude-corporate-skills",
+      "license": "MIT",
+      "commit": "78dbc7c719920610d5b1c60bd13d9bb52d711c7a",
+      "sourcePath": "01-executive-leadership/strategic-planning/SKILL.md",
+      "destPath": "templates/exec-csuite/ceo-strategist/references/corp-strategic-planning.md",
+      "suite": "exec-csuite",
+      "skill": "ceo-strategist",
+      "bytes": 9582
+    },
+    {
+      "repo": "w95/awesome-claude-corporate-skills",
+      "license": "MIT",
+      "commit": "78dbc7c719920610d5b1c60bd13d9bb52d711c7a",
+      "sourcePath": "01-executive-leadership/board-meeting-prep/SKILL.md",
+      "destPath": "templates/exec-csuite/ceo-strategist/references/corp-board-meeting-prep.md",
+      "suite": "exec-csuite",
+      "skill": "ceo-strategist",
+      "bytes": 13751
+    },
+    {
+      "repo": "w95/awesome-claude-corporate-skills",
+      "license": "MIT",
+      "commit": "78dbc7c719920610d5b1c60bd13d9bb52d711c7a",
+      "sourcePath": "01-executive-leadership/competitive-analysis/SKILL.md",
+      "destPath": "templates/exec-csuite/ceo-strategist/references/corp-competitive-analysis.md",
+      "suite": "exec-csuite",
+      "skill": "ceo-strategist",
+      "bytes": 16897
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "sourcePath": "operations/skills/process-optimization/SKILL.md",
+      "destPath": "templates/exec-csuite/coo-operations/references/anthropic-process-optimization.md",
+      "suite": "exec-csuite",
+      "skill": "coo-operations",
+      "bytes": 2190
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "sourcePath": "operations/skills/capacity-plan/SKILL.md",
+      "destPath": "templates/exec-csuite/coo-operations/references/anthropic-capacity-plan.md",
+      "suite": "exec-csuite",
+      "skill": "coo-operations",
+      "bytes": 4309
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "sourcePath": "operations/skills/runbook/SKILL.md",
+      "destPath": "templates/exec-csuite/coo-operations/references/anthropic-runbook.md",
+      "suite": "exec-csuite",
+      "skill": "coo-operations",
+      "bytes": 3295
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "sourcePath": "operations/skills/risk-assessment/SKILL.md",
+      "destPath": "templates/exec-csuite/coo-operations/references/anthropic-risk-assessment.md",
+      "suite": "exec-csuite",
+      "skill": "coo-operations",
+      "bytes": 2521
+    },
+    {
+      "repo": "EveryInc/charlie-cfo-skill",
+      "license": "MIT",
+      "commit": "429f61bc0eb728cbc88db22cb1b1b1be6f21cafb",
+      "sourcePath": "SKILL.md",
+      "destPath": "templates/finance-cfo/cfo-finance/references/charlie-cfo-playbook.md",
+      "suite": "finance-cfo",
+      "skill": "cfo-finance",
+      "bytes": 5978
+    },
+    {
+      "repo": "EveryInc/charlie-cfo-skill",
+      "license": "MIT",
+      "commit": "429f61bc0eb728cbc88db22cb1b1b1be6f21cafb",
+      "sourcePath": "references/metrics-benchmarks.md",
+      "destPath": "templates/finance-cfo/cfo-finance/references/charlie-metrics-benchmarks.md",
+      "suite": "finance-cfo",
+      "skill": "cfo-finance",
+      "bytes": 5925
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "sourcePath": "finance/skills/variance-analysis/SKILL.md",
+      "destPath": "templates/finance-cfo/cfo-finance/references/anthropic-variance-analysis.md",
+      "suite": "finance-cfo",
+      "skill": "cfo-finance",
+      "bytes": 12064
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "sourcePath": "finance/skills/financial-statements/SKILL.md",
+      "destPath": "templates/finance-cfo/cfo-finance/references/anthropic-financial-statements.md",
+      "suite": "finance-cfo",
+      "skill": "cfo-finance",
+      "bytes": 15398
+    },
+    {
+      "repo": "w95/awesome-claude-corporate-skills",
+      "license": "MIT",
+      "commit": "78dbc7c719920610d5b1c60bd13d9bb52d711c7a",
+      "sourcePath": "02-finance-accounting/financial-plan/SKILL.md",
+      "destPath": "templates/finance-cfo/cfo-finance/references/corp-financial-plan.md",
+      "suite": "finance-cfo",
+      "skill": "cfo-finance",
+      "bytes": 5468
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "sourcePath": "sales/skills/account-research/SKILL.md",
+      "destPath": "templates/sales-gtm/sales-gtm-lead/references/anthropic-account-research.md",
+      "suite": "sales-gtm",
+      "skill": "sales-gtm-lead",
+      "bytes": 10261
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "sourcePath": "sales/skills/draft-outreach/SKILL.md",
+      "destPath": "templates/sales-gtm/sales-gtm-lead/references/anthropic-draft-outreach.md",
+      "suite": "sales-gtm",
+      "skill": "sales-gtm-lead",
+      "bytes": 12244
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "sourcePath": "sales/skills/handle-objection/SKILL.md",
+      "destPath": "templates/sales-gtm/sales-gtm-lead/references/anthropic-handle-objection.md",
+      "suite": "sales-gtm",
+      "skill": "sales-gtm-lead",
+      "bytes": 10220
+    },
+    {
+      "repo": "LeadMagic/gtm-skills",
+      "license": "MIT",
+      "commit": "2b7ec0f9e7044f46e4c77b536f486303fd863e28",
+      "sourcePath": "skills/abm/abm-strategy/SKILL.md",
+      "destPath": "templates/sales-gtm/sales-gtm-lead/references/leadmagic-abm-strategy.md",
+      "suite": "sales-gtm",
+      "skill": "sales-gtm-lead",
+      "bytes": 9545
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "sourcePath": "sales/skills/pipeline-review/SKILL.md",
+      "destPath": "templates/sales-gtm/revops-cs-lead/references/anthropic-pipeline-review.md",
+      "suite": "sales-gtm",
+      "skill": "revops-cs-lead",
+      "bytes": 10012
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "sourcePath": "sales/skills/customer-health/SKILL.md",
+      "destPath": "templates/sales-gtm/revops-cs-lead/references/anthropic-customer-health.md",
+      "suite": "sales-gtm",
+      "skill": "revops-cs-lead",
+      "bytes": 10930
+    },
+    {
+      "repo": "gtmagents/gtm-agents",
+      "license": "Apache-2.0",
+      "commit": "78e0419f4440bcb43bc80127e174ecf5adef1753",
+      "sourcePath": "plugins/b2b-saas/skills/land-adopt-expand-blueprint/SKILL.md",
+      "destPath": "templates/sales-gtm/revops-cs-lead/references/gtm-land-adopt-expand.md",
+      "suite": "sales-gtm",
+      "skill": "revops-cs-lead",
+      "bytes": 2280
+    },
+    {
+      "repo": "gtmagents/gtm-agents",
+      "license": "Apache-2.0",
+      "commit": "78e0419f4440bcb43bc80127e174ecf5adef1753",
+      "sourcePath": "plugins/account-management/skills/expansion-playbook/SKILL.md",
+      "destPath": "templates/sales-gtm/revops-cs-lead/references/gtm-expansion-playbook.md",
+      "suite": "sales-gtm",
+      "skill": "revops-cs-lead",
+      "bytes": 2316
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "sourcePath": "legal/skills/review-contract/SKILL.md",
+      "destPath": "templates/legal-hr-ops/legal-compliance-ops/references/anthropic-review-contract.md",
+      "suite": "legal-hr-ops",
+      "skill": "legal-compliance-ops",
+      "bytes": 17441
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "sourcePath": "legal/skills/triage-nda/SKILL.md",
+      "destPath": "templates/legal-hr-ops/legal-compliance-ops/references/anthropic-triage-nda.md",
+      "suite": "legal-hr-ops",
+      "skill": "legal-compliance-ops",
+      "bytes": 15327
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "sourcePath": "legal/skills/compliance-check/SKILL.md",
+      "destPath": "templates/legal-hr-ops/legal-compliance-ops/references/anthropic-compliance-check.md",
+      "suite": "legal-hr-ops",
+      "skill": "legal-compliance-ops",
+      "bytes": 15399
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "sourcePath": "legal/skills/legal-risk-assessment/SKILL.md",
+      "destPath": "templates/legal-hr-ops/legal-compliance-ops/references/anthropic-legal-risk-assessment.md",
+      "suite": "legal-hr-ops",
+      "skill": "legal-compliance-ops",
+      "bytes": 13436
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "sourcePath": "human-resources/skills/onboarding/SKILL.md",
+      "destPath": "templates/legal-hr-ops/hr-people-ops/references/anthropic-hr-onboarding.md",
+      "suite": "legal-hr-ops",
+      "skill": "hr-people-ops",
+      "bytes": 4044
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "sourcePath": "human-resources/skills/interview-prep/SKILL.md",
+      "destPath": "templates/legal-hr-ops/hr-people-ops/references/anthropic-interview-prep.md",
+      "suite": "legal-hr-ops",
+      "skill": "hr-people-ops",
+      "bytes": 2327
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "sourcePath": "human-resources/skills/comp-analysis/SKILL.md",
+      "destPath": "templates/legal-hr-ops/hr-people-ops/references/anthropic-comp-analysis.md",
+      "suite": "legal-hr-ops",
+      "skill": "hr-people-ops",
+      "bytes": 4128
+    },
+    {
+      "repo": "anthropics/knowledge-work-plugins",
+      "license": "Apache-2.0",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "sourcePath": "human-resources/skills/org-planning/SKILL.md",
+      "destPath": "templates/legal-hr-ops/hr-people-ops/references/anthropic-org-planning.md",
+      "suite": "legal-hr-ops",
+      "skill": "hr-people-ops",
+      "bytes": 2102
+    },
+    {
+      "repo": "w95/awesome-claude-corporate-skills",
+      "license": "MIT",
+      "commit": "78dbc7c719920610d5b1c60bd13d9bb52d711c7a",
+      "sourcePath": "03-human-resources/job-description-writer/SKILL.md",
+      "destPath": "templates/legal-hr-ops/hr-people-ops/references/corp-job-description.md",
+      "suite": "legal-hr-ops",
+      "skill": "hr-people-ops",
+      "bytes": 12692
+    },
+    {
+      "repo": "w95/awesome-claude-corporate-skills",
+      "license": "MIT",
+      "commit": "78dbc7c719920610d5b1c60bd13d9bb52d711c7a",
+      "sourcePath": "07-operations/sop-builder/SKILL.md",
+      "destPath": "templates/legal-hr-ops/hr-people-ops/references/corp-sop-builder.md",
+      "suite": "legal-hr-ops",
+      "skill": "hr-people-ops",
+      "bytes": 7104
+    }
+  ]
+}

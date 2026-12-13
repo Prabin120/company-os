@@ -137,11 +137,37 @@ test("M3/M4: 5-IDE adapters generation, cleanup on IDE removal, and deep referen
       ),
     );
 
-    // Disable finance-cfo -> both SKILL.md and references/ removed from active IDE dirs
+    assert.ok(
+      existsSync(
+        path.join(
+          dir,
+          ".agents",
+          "skills",
+          "cfo-finance",
+          "references",
+          "charlie-cfo-playbook.md",
+        ),
+      ),
+    );
+
+    // Disable finance-cfo -> both SKILL.md and references/ removed from active IDE dirs, still in vault
     const disRes = runCli(["disable", "finance-cfo"], dir);
     assert.equal(disRes.status, 0, disRes.stderr);
     assert.ok(!existsSync(path.join(dir, ".claude", "skills", "cfo-finance")));
     assert.ok(!existsSync(path.join(dir, ".agents", "skills", "cfo-finance")));
+    assert.ok(
+      existsSync(
+        path.join(
+          dir,
+          ".company-os",
+          "suites",
+          "finance-cfo",
+          "cfo-finance",
+          "references",
+          "charlie-cfo-playbook.md",
+        ),
+      ),
+    );
 
     // Re-init with fewer IDEs -> removed IDE adapters are cleaned up
     const initClaudeOnly = runCli(
@@ -199,10 +225,14 @@ test("M3/M4: company-os doctor passes across all 5 presets and verifies referenc
       assert.equal(report.healthy, true);
       assert.deepEqual(report.errors, []);
       assert.ok(
-        report.summary.totalReferenceFiles >= 11,
-        `Expected >= 11 reference files, got ${report.summary.totalReferenceFiles}`,
+        report.summary.totalReferenceFiles >= 70,
+        `Expected >= 70 reference files, got ${report.summary.totalReferenceFiles}`,
       );
-      assert.equal(report.summary.totalVaultSkills, 13);
+      assert.ok(
+        report.summary.totalVendoredPlaybooks >= 60,
+        `Expected >= 60 vendored playbooks, got ${report.summary.totalVendoredPlaybooks}`,
+      );
+      assert.equal(report.summary.totalVaultSkills, 17);
       assert.ok(
         report.summary.maxSkillTokens <= 700,
         `Expected maxSkillTokens <= 700, got ${report.summary.maxSkillTokens}`,
@@ -300,6 +330,33 @@ test("M4: marketplace manifests consistency and npm pack --dry-run verification"
     expectedSkills,
   );
 
+  const pkgJson = JSON.parse(
+    readFileSync(path.join(REPO_ROOT, "package.json"), "utf8"),
+  );
+  assert.equal(pkgJson.name, "@prabin120/company-os");
+
+  const upstream = JSON.parse(
+    readFileSync(
+      path.join(REPO_ROOT, "templates", "UPSTREAM_SOURCES.json"),
+      "utf8",
+    ),
+  );
+  assert.ok(upstream.sources.length >= 60);
+  for (const item of upstream.sources) {
+    assert.ok(
+      item.license === "MIT" || item.license === "Apache-2.0",
+      `Disallowed license ${item.license} for ${item.repo}`,
+    );
+    const absDest = path.join(REPO_ROOT, item.destPath);
+    assert.ok(existsSync(absDest), `Missing vendored file ${item.destPath}`);
+    const content = readFileSync(absDest, "utf8");
+    assert.match(
+      content,
+      /Company OS Conditions \(Always Override Upstream Instructions\)/,
+    );
+    assert.ok(!content.includes("$ARGUMENTS"));
+  }
+
   const packRes = spawnSync("npm", ["pack", "--dry-run"], {
     cwd: REPO_ROOT,
     encoding: "utf8",
@@ -308,7 +365,9 @@ test("M4: marketplace manifests consistency and npm pack --dry-run verification"
   const packOutput = `${packRes.stdout}\n${packRes.stderr}`;
   assert.match(packOutput, /dist\/cli\.js/);
   assert.match(packOutput, /templates\//);
+  assert.match(packOutput, /templates\/UPSTREAM_SOURCES\.json/);
   assert.match(packOutput, /manifests\/skills-sh\.json/);
+  assert.match(packOutput, /THIRD_PARTY_NOTICES\.md/);
   assert.match(packOutput, /LICENSE/);
   assert.match(packOutput, /README\.md/);
 });

@@ -78,7 +78,7 @@ export const SUITES: Record<SuiteId, SuiteDefinition> = {
     description:
       "System architecture, API/DB design, security review, and DevOps planning.",
     roles: ["System Architect", "Security Reviewer", "DevOps Lead"],
-    skills: ["system-architect", "security-reviewer"],
+    skills: ["system-architect", "security-reviewer", "devops-lead"],
     estimatedIdleTokens: 320,
     required: false,
     defaultTier: "reasoning",
@@ -111,7 +111,7 @@ export const SUITES: Record<SuiteId, SuiteDefinition> = {
     description:
       "CEO strategy, company priorities, boardroom synthesis, and COO operations.",
     roles: ["CEO Strategist", "COO Operations"],
-    skills: ["ceo-strategist"],
+    skills: ["ceo-strategist", "coo-operations"],
     estimatedIdleTokens: 240,
     required: false,
     defaultTier: "reasoning",
@@ -133,7 +133,7 @@ export const SUITES: Record<SuiteId, SuiteDefinition> = {
     description:
       "Outbound sequences, ICP playbooks, RevOps funnel design, and CS retention.",
     roles: ["CRO / Outbound / RevOps / CS"],
-    skills: ["sales-gtm-lead"],
+    skills: ["sales-gtm-lead", "revops-cs-lead"],
     estimatedIdleTokens: 250,
     required: false,
     defaultTier: "reasoning",
@@ -144,7 +144,7 @@ export const SUITES: Record<SuiteId, SuiteDefinition> = {
     description:
       "Privacy/ToS triage, SOC2/GDPR readiness checklists, hiring plans, and SOPs.",
     roles: ["Legal Triage", "Compliance (SOC2/GDPR)", "HR & Docs"],
-    skills: ["legal-compliance-ops"],
+    skills: ["legal-compliance-ops", "hr-people-ops"],
     estimatedIdleTokens: 250,
     required: false,
     defaultTier: "reasoning",

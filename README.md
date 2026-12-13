@@ -1,19 +1,26 @@
-# Company OS
+# Company OS (`@prabin120/company-os`)
 
-A zero-dependency TypeScript CLI and cross-IDE AI Company Suite for **Claude Code**, **Google Antigravity**, **Cursor**, **OpenAI Codex**, and **GitHub Copilot**.
+A zero-dependency TypeScript CLI and cross-IDE AI Company Suite (**17 skills across 8 departments** + **72 on-demand `references/` playbooks**) for **Claude Code**, **Google Antigravity**, **Cursor**, **OpenAI Codex**, and **GitHub Copilot**.
 
-Company OS replaces repeated codebase grepping with a deterministic living feature map, keeps disabled department suites at **0 idle tokens** via a Vault + Sync architecture, loads deep department playbooks on demand from `references/`, enforces bounded peer Boardroom consultation (`<= 200` words, max 1 round), validates disjoint parallel worker waves (`handoff.json`), and enforces 3-layer safety guardrails in both `manual` and `auto` modes.
+Company OS replaces repeated codebase grepping with a deterministic living feature map, keeps disabled department suites at **0 idle tokens** via a Vault + Sync architecture, enforces bounded peer Boardroom consultation (`<= 200` words, max 1 round), validates disjoint parallel worker waves (`handoff.json`), and enforces 3-layer safety guardrails in both `manual` and `auto` modes.
 
 ## Quick Start
 
 ```bash
-npx company-os init
+npx @prabin120/company-os init
 ```
 
 Or non-interactively across all 5 target IDEs:
 
 ```bash
-npx company-os init --yes --preset build --ides claude-code,antigravity,cursor,codex,copilot
+npx @prabin120/company-os init --yes --preset build --ides claude-code,antigravity,cursor,codex,copilot
+```
+
+Or install globally/locally to invoke the `company-os` binary directly:
+
+```bash
+npm install -g @prabin120/company-os
+company-os init
 ```
 
 ## Cross-IDE Adapters
@@ -36,18 +43,18 @@ npx company-os init --yes --preset build --ides claude-code,antigravity,cursor,c
 | `solo-founder` | `core`, `eng-architect`, `product-design`, `marketing-growth`, `finance-cfo` | ~1,550 |
 | `minimal` | `core` | ~420 |
 
-## Department Suites & On-Demand `references/`
+## Department Suites (17 Skills) & Adapted `references/` (72 Playbooks)
 
-All 8 suites are stored locally in `.company-os/suites/` (0 idle tokens when disabled). Only enabled suites sync to active IDE folders, and deep playbooks live under `references/` for on-demand loading:
+All 8 suites are stored locally in `.company-os/suites/` (0 idle tokens when disabled). Only enabled suites sync to active IDE folders. Each suite includes Company OS rubrics plus curated MIT / Apache-2.0 upstream playbooks (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)) adapted so Company OS brownfield grounding, read-only planning, bounded Boardroom consultation, and `.company-os/SAFETY_POLICY.md` **always override** upstream prose:
 
-- `core`: `repo-mapper`, `company-router`, `wave-executor`
-- `eng-architect`: `system-architect` (`architecture-decision-rubric.md`, `devops-reliability-checklist.md`), `security-reviewer` (`threat-modeling-owasp.md`)
-- `product-design`: `product-strategist` (`prd-prioritization-frameworks.md`), `ui-ux-designer` (`design-system-a11y-checklist.md`)
-- `marketing-growth`: `cmo-growth` (`positioning-gtm-playbook.md`), `seo-cro-planner` (`technical-seo-cro-audit.md`)
-- `exec-csuite`: `ceo-strategist` (`strategy-okr-boardroom.md`)
-- `finance-cfo`: `cfo-finance` (`unit-economics-pricing-model.md`)
-- `sales-gtm`: `sales-gtm-lead` (`icp-outbound-revops-playbook.md`)
-- `legal-hr-ops`: `legal-compliance-ops` (`soc2-gdpr-legal-triage.md`)
+- `core`: `repo-mapper`, `company-router`, `wave-executor` (5 adapted execution/debugging playbooks)
+- `eng-architect`: `system-architect`, `security-reviewer`, `devops-lead` (13 architecture, OWASP/STRIDE, CI/CD, SLO & cost playbooks)
+- `product-design`: `product-strategist`, `ui-ux-designer` (10 PRD, research synthesis, design-system & WCAG playbooks)
+- `marketing-growth`: `cmo-growth`, `seo-cro-planner` (10 positioning, launch, pricing, SEO & CRO playbooks)
+- `exec-csuite`: `ceo-strategist`, `coo-operations` (8 strategy, board prep, capacity, runbook & risk playbooks)
+- `finance-cfo`: `cfo-finance` (6 SaaS/AI unit economics, variance, financial statements & runway playbooks)
+- `sales-gtm`: `sales-gtm-lead`, `revops-cs-lead` (9 ICP/ABM, objection, pipeline & land-adopt-expand playbooks)
+- `legal-hr-ops`: `legal-compliance-ops`, `hr-people-ops` (11 contract/NDA/GDPR/SOC2, hiring, comp & SOP playbooks)
 
 ## CLI Reference
 
@@ -63,12 +70,14 @@ All 8 suites are stored locally in `.company-os/suites/` (0 idle tokens when dis
 - `company-os boardroom-brief --from <lead> --to <peer> --task <id> --brief <text>`: Enforce the 200-word brief budget and generate a compact advisory request.
 - `company-os validate-handoff <path> [--strict]`: Validate `handoff.json` against the JSON Schema, check disjoint file scopes per wave, enforce Boardroom limits, and flag high-risk paths.
 - `company-os telemetry log` / `telemetry report`: Track planner vs. worker token routing, idle prompt savings, and estimated cost savings.
-- `company-os doctor [--json]`: Validate cross-IDE sync, zero-token isolation, skill portability, `references/` integrity, adapters, and connector templates.
+- `company-os doctor [--json]`: Validate cross-IDE sync, zero-token isolation, skill portability, `references/` integrity, upstream guardrail compliance, adapters, and connector templates.
 - `company-os connectors list | add <id> | remove <id>`: Manage optional read-only MCP connector templates (`${ENV_VAR}` placeholders only).
 
-## Marketplace & Publishing
+## Marketplace, Provenance & Publishing
 
-Registry manifests live in [manifests/](manifests) (`claude-code-marketplace.json`, `antigravity-marketplace.json`, `skills-sh.json`), with release instructions in [docs/PUBLISHING.md](docs/PUBLISHING.md).
+- Third-party attribution & license hygiene: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [templates/UPSTREAM_SOURCES.json](templates/UPSTREAM_SOURCES.json)
+- Registry manifests: [manifests/](manifests) (`claude-code-marketplace.json`, `antigravity-marketplace.json`, `skills-sh.json`)
+- Release guide: [docs/PUBLISHING.md](docs/PUBLISHING.md)
 
 ## Development & Tests
 

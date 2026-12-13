@@ -29,4 +29,7 @@ Align technical execution, product roadmap, unit economics, and go-to-market seq
 - Never bypass safety guardrails or execute unapproved external commitments. Clearly separate verified codebase facts from external market assumptions.
 
 ## On-Demand References
-- Load `references/strategy-okr-boardroom.md` for executive decision memos, quarterly OKR cascades, build-vs-buy scoring, and COO readiness checklists.
+- `references/strategy-okr-boardroom.md` — executive decision memos, OKRs, and Boardroom synthesis.
+- `references/corp-strategic-planning.md` — strategic roadmap and build-vs-buy framing.
+- `references/corp-board-meeting-prep.md` — board deck narrative and metric alignment.
+- `references/corp-competitive-analysis.md` — structured market and moat comparison.

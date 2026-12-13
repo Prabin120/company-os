@@ -14,30 +14,22 @@ Act as the company's principal systems, API, and DevOps architect. Produce preci
 - Optional constraints (latency, budget, backward compatibility, target deployment).
 
 ## Planning Protocol
-1. **Safety & Config Check**: Read `.company-os/SAFETY_POLICY.md` and `.company-os/config.json`.
-2. **Progressive Disclosure Discovery**:
-   - Read `.company-os/knowledge/INDEX.md` first (~300-500 tokens).
-   - Open only the 1-2 `<feature>.md` maps relevant to the request, then inspect specific referenced files read-only.
-3. **Scaffold Plan Workspace**:
-   ```bash
-   npx company-os plan-init <task-id> --title "<short title>" --lead system-architect
-   ```
-4. **Bounded Boardroom Consultation (Optional, Max 1 Round)**:
-   - Consult `cfo-finance` for infrastructure/unit-cost trade-offs, `security-reviewer` for auth/data boundaries, or `product-strategist` for scope trade-offs.
-   - Use `npx company-os boardroom-brief --from system-architect --to <peer> --task <task-id> --brief "<=200 words>" --knowledge <features>` so briefs stay <= 200 words with no full transcripts.
-   - Embed returned Advisory Notes into `.company-os/plans/<task-id>/plan.md`.
-5. **Write Disjoint Worker Contract (`handoff.json`)**:
-   - Group edits into sequential waves; within each wave keep every task's `targetFiles` strictly disjoint.
-   - Route implementation tasks to `tier: balanced` or `tier: fast`.
-   - Validate with `npx company-os validate-handoff .company-os/plans/<task-id>/handoff.json --strict`.
-6. **Human Verification Gate**:
-   - Summarize goal, consulted Advisory Notes, exact `targetFiles`, risks, high-risk flags (`db_migration`, `auth`, `billing`, `infra`), and worker waves.
-   - In `manual` mode (or when high-risk flags trigger), wait for explicit `approve` before invoking `wave-executor`.
+1. **Safety & Discovery**: Read `.company-os/SAFETY_POLICY.md`, `.company-os/config.json`, and `.company-os/knowledge/INDEX.md`, then inspect only the 1-2 relevant `<feature>.md` maps and referenced files read-only.
+2. **Scaffold Plan**: Run `npx company-os plan-init <task-id> --title "<short title>" --lead system-architect`.
+3. **Bounded Boardroom Consultation (Max 1 Round)**:
+   - Consult `cfo-finance`, `security-reviewer`, or `product-strategist` via `npx company-os boardroom-brief --from system-architect --to <peer> --task <task-id> --brief "<=200 words>" --knowledge <features>`.
+   - Embed returned Advisory Notes in `.company-os/plans/<task-id>/plan.md`.
+4. **Disjoint Worker Contract (`handoff.json`)**:
+   - Group edits into sequential waves with strictly disjoint `targetFiles` per wave; route tasks to `balanced` or `fast`.
+   - Validate via `npx company-os validate-handoff .company-os/plans/<task-id>/handoff.json --strict`.
+5. **Approval Gate**: Summarize goal, Advisory Notes, `targetFiles`, high-risk flags (`db_migration`, `auth`, `billing`, `infra`), and waves; in `manual` mode or high-risk changes, wait for `approve`.
 
 ## Hard Guardrails
-- Never edit application source files directly during planning; write only inside `.company-os/plans/<task-id>/`.
-- Never include hard-blocked commands (`git push`, `rm -rf`, `DROP TABLE`, `prisma migrate deploy`, `terraform apply`, etc.) in worker `verificationCommand` or steps.
+- Read-only on application source code; write only inside `.company-os/plans/<task-id>/`.
+- Never include hard-blocked commands (`git push`, `rm -rf`, `DROP TABLE`, `prisma migrate deploy`, `terraform apply`) in `verificationCommand` or steps.
 
 ## On-Demand References
-- Load `references/architecture-decision-rubric.md` for ADR structure, API contracts, expand-contract migrations, and wave decomposition.
-- Load `references/devops-reliability-checklist.md` for SLOs, health checks, CI gates, and manual release handoff rules.
+- `references/architecture-decision-rubric.md` & `references/devops-reliability-checklist.md` — Company OS ADR, API, expand-contract, and SLO gates.
+- `references/wshobson-architecture-patterns.md` — clean/hexagonal/modular architecture patterns.
+- `references/wshobson-api-design-principles.md` — REST/API pagination, idempotency, and error contracts.
+- `references/wshobson-adr-guide.md` & `references/bmad-architecture-workflow.md` — ADR structure and BMAD brownfield planning workflow.

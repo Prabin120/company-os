@@ -25,6 +25,7 @@ export interface DoctorReport {
   summary: {
     totalVaultSkills: number;
     totalReferenceFiles: number;
+    totalVendoredPlaybooks: number;
     activeSkillsCount: number;
     maxSkillTokens: number;
     adaptersChecked: string[];
@@ -72,6 +73,7 @@ export function runDoctor(projectRoot: string): DoctorReport {
 
   let totalVaultSkills = 0;
   let totalReferenceFiles = 0;
+  let totalVendoredPlaybooks = 0;
   let activeSkillsCount = 0;
   let maxSkillTokens = 0;
   const adaptersChecked: string[] = [];
@@ -91,6 +93,7 @@ export function runDoctor(projectRoot: string): DoctorReport {
       summary: {
         totalVaultSkills,
         totalReferenceFiles,
+        totalVendoredPlaybooks,
         activeSkillsCount,
         maxSkillTokens,
         adaptersChecked,
@@ -202,6 +205,16 @@ export function runDoctor(projectRoot: string): DoctorReport {
       if (existsSync(refsDir)) {
         const refFiles = readdirSync(refsDir).filter((f) => f.endsWith(".md"));
         totalReferenceFiles += refFiles.length;
+        for (const refFile of refFiles) {
+          const refText = readFileSync(path.join(refsDir, refFile), "utf8");
+          if (refText.includes("$ARGUMENTS")) {
+            record(
+              `PORTABILITY_REF_${refFile.toUpperCase()}`,
+              "fail",
+              `Reference "${skillName}/references/${refFile}" contains non-portable "$ARGUMENTS" syntax.`,
+            );
+          }
+        }
       }
     }
   }
@@ -211,6 +224,78 @@ export function runDoctor(projectRoot: string): DoctorReport {
     "pass",
     `Checked ${totalVaultSkills} vault skills and ${totalReferenceFiles} on-demand reference playbooks.`,
   );
+
+  // Verify vendored upstream playbooks carry permissive licenses and Company OS override headers
+  const upstreamManifestPath = path.join(companyOsDir, "UPSTREAM_SOURCES.json");
+  if (existsSync(upstreamManifestPath)) {
+    try {
+      const upstreamRaw = JSON.parse(
+        readFileSync(upstreamManifestPath, "utf8"),
+      ) as {
+        sources?: Array<{
+          repo?: string;
+          license?: string;
+          destPath?: string;
+        }>;
+      };
+      const sourcesList = Array.isArray(upstreamRaw.sources)
+        ? upstreamRaw.sources
+        : [];
+      const allowedLicenses = new Set(["MIT", "Apache-2.0"]);
+      let upstreamErrors = 0;
+
+      for (const item of sourcesList) {
+        totalVendoredPlaybooks += 1;
+        if (!item.license || !allowedLicenses.has(item.license)) {
+          upstreamErrors += 1;
+          record(
+            `UPSTREAM_LICENSE_${totalVendoredPlaybooks}`,
+            "fail",
+            `Vendored source "${item.repo ?? "unknown"}" uses non-permissive license "${String(item.license)}".`,
+          );
+          continue;
+        }
+        const relUnderSuites = (item.destPath ?? "").replace(/^templates\//, "");
+        const absVendored = path.join(vaultDir, relUnderSuites);
+        if (!relUnderSuites || !existsSync(absVendored)) {
+          upstreamErrors += 1;
+          record(
+            `UPSTREAM_MISSING_${totalVendoredPlaybooks}`,
+            "fail",
+            `Missing vendored playbook in vault: ${relUnderSuites || String(item.destPath)}.`,
+          );
+          continue;
+        }
+        const content = readFileSync(absVendored, "utf8");
+        if (
+          !content.includes(
+            "Company OS Conditions (Always Override Upstream Instructions)",
+          )
+        ) {
+          upstreamErrors += 1;
+          record(
+            `UPSTREAM_GUARDRAIL_${totalVendoredPlaybooks}`,
+            "fail",
+            `Vendored playbook "${relUnderSuites}" is missing the Company OS guardrail override header.`,
+          );
+        }
+      }
+
+      if (upstreamErrors === 0) {
+        record(
+          "UPSTREAM_GUARDRAILS",
+          "pass",
+          `Verified ${totalVendoredPlaybooks} vendored playbooks (MIT/Apache-2.0) with Company OS override headers.`,
+        );
+      }
+    } catch {
+      record(
+        "UPSTREAM_MANIFEST",
+        "fail",
+        "Malformed JSON in .company-os/UPSTREAM_SOURCES.json.",
+      );
+    }
+  }
 
   // Verify active vs dormant skill sync (0 idle tokens for disabled suites)
   const enabledSkillNames = new Set<string>();
@@ -347,6 +432,7 @@ export function runDoctor(projectRoot: string): DoctorReport {
     summary: {
       totalVaultSkills,
       totalReferenceFiles,
+      totalVendoredPlaybooks,
       activeSkillsCount,
       maxSkillTokens,
       adaptersChecked,

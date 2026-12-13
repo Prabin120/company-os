@@ -29,4 +29,7 @@ Design intuitive interfaces, user flows, states (loading, empty, error), and des
 - Read-only on source code; do not introduce unrequested UI libraries without marking package installation as high-impact approval.
 
 ## On-Demand References
-- Load `references/design-system-a11y-checklist.md` for UI state matrices, WCAG 2.2 AA rules, and design-token reuse checks.
+- `references/design-system-a11y-checklist.md` — UI state matrix and WCAG 2.2 AA checklist.
+- `references/uiux-design-system.md` & `references/uiux-states-and-variants.md` — token architecture and component states.
+- `references/uiux-styling-guidelines.md` — layout hierarchy, spacing, and visual polish rules.
+- `references/wshobson-wcag-audit.md` — accessibility audit patterns and ARIA verification.

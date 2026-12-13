@@ -337,9 +337,9 @@ export async function runInit(options: InitOptions): Promise<InitResult> {
       );
     }
     output.write("\nNext commands:\n");
-    output.write("  npx company-os status\n");
-    output.write("  npx company-os enable finance-cfo\n");
-    output.write("  npx company-os map --incremental\n");
+    output.write("  npx @prabin120/company-os status\n");
+    output.write("  npx @prabin120/company-os enable finance-cfo\n");
+    output.write("  npx @prabin120/company-os map --incremental\n");
   }
 
   return { config, sync, map, detectedIdes };

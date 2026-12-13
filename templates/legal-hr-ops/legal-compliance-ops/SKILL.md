@@ -29,4 +29,6 @@ Identify data-handling obligations, privacy/terms gaps, compliance controls (SOC
 - Read-only on source code; never inspect live customer PII or `.env`/key files, and always include a qualified-counsel disclaimer for formal legal decisions.
 
 ## On-Demand References
-- Load `references/soc2-gdpr-legal-triage.md` for PII data-flow audits, SOC 2 gap matrices, OSS license checks, and hiring SOPs.
+- `references/soc2-gdpr-legal-triage.md` — PII data-flow audits, SOC 2 gap matrices, and OSS license checks.
+- `references/anthropic-review-contract.md` & `references/anthropic-triage-nda.md` — clause redlines and NDA triage.
+- `references/anthropic-compliance-check.md` & `references/anthropic-legal-risk-assessment.md` — regulatory review and risk scoring.

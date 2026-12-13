@@ -41,3 +41,10 @@ For each wave (`1..N`) sequentially:
    ```
 2. Log worker telemetry if tracking cost/token usage (`npx company-os telemetry log --type worker ...`).
 3. Report changed files, verification outputs, and any manual commands the user must run.
+
+## On-Demand References
+- `references/superpowers-writing-plans.md` — granular task breakdown and execution checks.
+- `references/superpowers-subagent-dev.md` — isolated per-task subagent execution and review loop.
+- `references/superpowers-verification-gate.md` — strict pre-completion evidence verification gate.
+- `references/superpowers-systematic-debugging.md` — root-cause debugging before fixes.
+- `references/wshobson-parallel-feature-dev.md` — conflict-free parallel feature orchestration.

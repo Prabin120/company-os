@@ -1,6 +1,6 @@
 # Publishing & Marketplace Release Guide
 
-Company OS publishes as a zero-runtime-dependency npm package (`npx company-os`) alongside marketplace manifests for Claude Code, Google Antigravity, and `skills.sh`.
+Company OS publishes as a zero-runtime-dependency npm package (`npx @prabin120/company-os`, installing the `company-os` binary) alongside marketplace manifests for Claude Code, Google Antigravity, and `skills.sh`.
 
 ## 1. Pre-Release Verification
 
@@ -13,9 +13,9 @@ npm test
 npm run verify:pack
 ```
 
-Verify that `npm pack --dry-run` includes `dist/`, `templates/`, `manifests/`, `docs/`, `README.md`, and `LICENSE`, and excludes `src/`, `tests/`, `.company-os/`, and `node_modules/`.
+Verify that `npm pack --dry-run` includes `dist/`, `templates/`, `manifests/`, `docs/`, `README.md`, `LICENSE`, and `THIRD_PARTY_NOTICES.md`, and excludes `src/`, `tests/`, `.company-os/`, and `node_modules/`.
 
-## 2. Publish to npm (`npx company-os`)
+## 2. Publish to npm (`npx @prabin120/company-os`)
 
 Note: `npm publish` is intentionally hard-blocked by Company OS AI safety guardrails and must be executed manually by a maintainer:
 
@@ -27,7 +27,7 @@ npm publish --access public
 Verify installation in an isolated temporary directory:
 
 ```bash
-npx --yes company-os@latest --version
+npx --yes @prabin120/company-os@latest --version
 ```
 
 ## 3. Submit to `skills.sh`

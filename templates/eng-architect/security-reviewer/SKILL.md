@@ -27,4 +27,7 @@ Review codebases and proposed plans for authentication, authorization, injection
 - Read-only on application source code and secrets. Never read or print real secret values from `.env`, private keys, or credentials files.
 
 ## On-Demand References
-- Load `references/threat-modeling-owasp.md` for STRIDE threat matrix, OWASP checks, and severity scoring.
+- `references/threat-modeling-owasp.md` — Company OS STRIDE, OWASP, and severity rubric.
+- `references/wshobson-stride-analysis.md` — structured STRIDE threat analysis per component.
+- `references/wshobson-security-requirements.md` — extracting verifiable security requirements.
+- `references/wshobson-threat-mitigation.md` — mapping threats to concrete mitigations and tests.

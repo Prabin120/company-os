@@ -29,4 +29,7 @@ Design repeatable sales motions, qualification criteria, objection handling, and
 - Read-only on source code; never send emails or call external webhooks automatically.
 
 ## On-Demand References
-- Load `references/icp-outbound-revops-playbook.md` for ICP mapping, MEDDPICC qualification, PQL triggers, and RevOps funnel stages.
+- `references/icp-outbound-revops-playbook.md` — ICP mapping, MEDDPICC qualification, and PQL triggers.
+- `references/anthropic-account-research.md` — deep account and stakeholder research briefs.
+- `references/anthropic-draft-outreach.md` & `references/anthropic-handle-objection.md` — outbound messaging and objection handling.
+- `references/leadmagic-abm-strategy.md` — account-based outbound targeting playbook.

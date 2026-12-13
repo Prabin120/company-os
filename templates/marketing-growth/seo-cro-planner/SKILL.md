@@ -29,4 +29,6 @@ Optimize search visibility, page metadata, Core Web Vitals risks, and signup/che
 - Read-only on application source code; never fabricate traffic or conversion numbers without noting them under **Data Assumptions**.
 
 ## On-Demand References
-- Load `references/technical-seo-cro-audit.md` for metadata, structured schema, CWV, and CRO funnel checklists.
+- `references/technical-seo-cro-audit.md` — metadata, structured schema, CWV, and CRO funnel checklists.
+- `references/marketingskills-seo-audit.md` & `references/marketingskills-schema-markup.md` — crawlability and JSON-LD schema.
+- `references/marketingskills-cro.md` & `references/marketingskills-signup-cro.md` — page and onboarding conversion optimization.

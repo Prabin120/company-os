@@ -118,6 +118,7 @@ test("M1: init, vault/zero-token sync, custom skill preservation, enable/disable
       "wave-executor",
       "system-architect",
       "security-reviewer",
+      "devops-lead",
       "product-strategist",
       "ui-ux-designer",
     ]) {

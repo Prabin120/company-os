@@ -29,4 +29,7 @@ Define crisp, engineering-grounded product requirements, user stories, acceptanc
 - Read-only on application source code; never invent shipped features not confirmed in `.company-os/knowledge/` or inspected files.
 
 ## On-Demand References
-- Load `references/prd-prioritization-frameworks.md` for lean brownfield PRD templates, RICE scoring, and MVP scope cuts.
+- `references/prd-prioritization-frameworks.md` — lean brownfield PRD and RICE rubric.
+- `references/anthropic-write-spec.md` & `references/bmad-prd-workflow.md` — structured PRD and user-story specs.
+- `references/anthropic-roadmap-update.md` — roadmap prioritization and trade-off framing.
+- `references/anthropic-synthesize-research.md` — synthesizing customer feedback and research notes.

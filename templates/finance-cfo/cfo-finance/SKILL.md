@@ -26,4 +26,7 @@ Ground pricing, margin analysis, runway impact, and billing/quota architecture i
 - Read-only on source code; never fabricate financial actuals, never execute live payment/Stripe mutations, and never read/modify `.env` or API keys.
 
 ## On-Demand References
-- Load `references/unit-economics-pricing-model.md` for SaaS/AI unit economics formulas, quota audits, and burn/runway scenario tables.
+- `references/unit-economics-pricing-model.md` — AI/SaaS unit economics, quota audit, and burn tables.
+- `references/charlie-cfo-playbook.md` & `references/charlie-metrics-benchmarks.md` — bootstrapped SaaS CFO benchmarks.
+- `references/anthropic-variance-analysis.md` & `references/anthropic-financial-statements.md` — P&L and budget variance analysis.
+- `references/corp-financial-plan.md` — multi-scenario cashflow and runway planning.
