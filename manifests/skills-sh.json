@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "package": "@prabin120/company-os",
   "bin": "company-os",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "repository": "https://github.com/Prabin120/company-os",
   "license": "MIT",
   "installCommand": "npx @prabin120/company-os init",
@@ -15,32 +15,149 @@
   ],
   "totalIdleTokensAllSuites": 2290,
   "suites": [
-    { "id": "core", "estimatedIdleTokens": 420, "required": true },
-    { "id": "eng-architect", "estimatedIdleTokens": 320, "required": false },
-    { "id": "product-design", "estimatedIdleTokens": 290, "required": false },
-    { "id": "marketing-growth", "estimatedIdleTokens": 280, "required": false },
-    { "id": "exec-csuite", "estimatedIdleTokens": 240, "required": false },
-    { "id": "finance-cfo", "estimatedIdleTokens": 240, "required": false },
-    { "id": "sales-gtm", "estimatedIdleTokens": 250, "required": false },
-    { "id": "legal-hr-ops", "estimatedIdleTokens": 250, "required": false }
+    {
+      "id": "core",
+      "estimatedIdleTokens": 420,
+      "required": true
+    },
+    {
+      "id": "eng-architect",
+      "estimatedIdleTokens": 320,
+      "required": false
+    },
+    {
+      "id": "product-design",
+      "estimatedIdleTokens": 290,
+      "required": false
+    },
+    {
+      "id": "marketing-growth",
+      "estimatedIdleTokens": 280,
+      "required": false
+    },
+    {
+      "id": "exec-csuite",
+      "estimatedIdleTokens": 240,
+      "required": false
+    },
+    {
+      "id": "finance-cfo",
+      "estimatedIdleTokens": 240,
+      "required": false
+    },
+    {
+      "id": "sales-gtm",
+      "estimatedIdleTokens": 250,
+      "required": false
+    },
+    {
+      "id": "legal-hr-ops",
+      "estimatedIdleTokens": 250,
+      "required": false
+    }
   ],
   "skills": [
-    { "name": "repo-mapper", "suite": "core", "tier": "fast", "path": "templates/core/repo-mapper/SKILL.md" },
-    { "name": "company-router", "suite": "core", "tier": "balanced", "generated": true },
-    { "name": "wave-executor", "suite": "core", "tier": "balanced", "path": "templates/core/wave-executor/SKILL.md" },
-    { "name": "system-architect", "suite": "eng-architect", "tier": "reasoning", "path": "templates/eng-architect/system-architect/SKILL.md" },
-    { "name": "security-reviewer", "suite": "eng-architect", "tier": "reasoning", "path": "templates/eng-architect/security-reviewer/SKILL.md" },
-    { "name": "devops-lead", "suite": "eng-architect", "tier": "reasoning", "path": "templates/eng-architect/devops-lead/SKILL.md" },
-    { "name": "product-strategist", "suite": "product-design", "tier": "reasoning", "path": "templates/product-design/product-strategist/SKILL.md" },
-    { "name": "ui-ux-designer", "suite": "product-design", "tier": "reasoning", "path": "templates/product-design/ui-ux-designer/SKILL.md" },
-    { "name": "cmo-growth", "suite": "marketing-growth", "tier": "reasoning", "path": "templates/marketing-growth/cmo-growth/SKILL.md" },
-    { "name": "seo-cro-planner", "suite": "marketing-growth", "tier": "reasoning", "path": "templates/marketing-growth/seo-cro-planner/SKILL.md" },
-    { "name": "ceo-strategist", "suite": "exec-csuite", "tier": "reasoning", "path": "templates/exec-csuite/ceo-strategist/SKILL.md" },
-    { "name": "coo-operations", "suite": "exec-csuite", "tier": "reasoning", "path": "templates/exec-csuite/coo-operations/SKILL.md" },
-    { "name": "cfo-finance", "suite": "finance-cfo", "tier": "reasoning", "path": "templates/finance-cfo/cfo-finance/SKILL.md" },
-    { "name": "sales-gtm-lead", "suite": "sales-gtm", "tier": "reasoning", "path": "templates/sales-gtm/sales-gtm-lead/SKILL.md" },
-    { "name": "revops-cs-lead", "suite": "sales-gtm", "tier": "reasoning", "path": "templates/sales-gtm/revops-cs-lead/SKILL.md" },
-    { "name": "legal-compliance-ops", "suite": "legal-hr-ops", "tier": "reasoning", "path": "templates/legal-hr-ops/legal-compliance-ops/SKILL.md" },
-    { "name": "hr-people-ops", "suite": "legal-hr-ops", "tier": "reasoning", "path": "templates/legal-hr-ops/hr-people-ops/SKILL.md" }
+    {
+      "name": "repo-mapper",
+      "suite": "core",
+      "tier": "fast",
+      "path": "templates/core/repo-mapper/SKILL.md"
+    },
+    {
+      "name": "company-router",
+      "suite": "core",
+      "tier": "balanced",
+      "generated": true
+    },
+    {
+      "name": "wave-executor",
+      "suite": "core",
+      "tier": "balanced",
+      "path": "templates/core/wave-executor/SKILL.md"
+    },
+    {
+      "name": "system-architect",
+      "suite": "eng-architect",
+      "tier": "reasoning",
+      "path": "templates/eng-architect/system-architect/SKILL.md"
+    },
+    {
+      "name": "security-reviewer",
+      "suite": "eng-architect",
+      "tier": "reasoning",
+      "path": "templates/eng-architect/security-reviewer/SKILL.md"
+    },
+    {
+      "name": "devops-lead",
+      "suite": "eng-architect",
+      "tier": "reasoning",
+      "path": "templates/eng-architect/devops-lead/SKILL.md"
+    },
+    {
+      "name": "product-strategist",
+      "suite": "product-design",
+      "tier": "reasoning",
+      "path": "templates/product-design/product-strategist/SKILL.md"
+    },
+    {
+      "name": "ui-ux-designer",
+      "suite": "product-design",
+      "tier": "reasoning",
+      "path": "templates/product-design/ui-ux-designer/SKILL.md"
+    },
+    {
+      "name": "cmo-growth",
+      "suite": "marketing-growth",
+      "tier": "reasoning",
+      "path": "templates/marketing-growth/cmo-growth/SKILL.md"
+    },
+    {
+      "name": "seo-cro-planner",
+      "suite": "marketing-growth",
+      "tier": "reasoning",
+      "path": "templates/marketing-growth/seo-cro-planner/SKILL.md"
+    },
+    {
+      "name": "ceo-strategist",
+      "suite": "exec-csuite",
+      "tier": "reasoning",
+      "path": "templates/exec-csuite/ceo-strategist/SKILL.md"
+    },
+    {
+      "name": "coo-operations",
+      "suite": "exec-csuite",
+      "tier": "reasoning",
+      "path": "templates/exec-csuite/coo-operations/SKILL.md"
+    },
+    {
+      "name": "cfo-finance",
+      "suite": "finance-cfo",
+      "tier": "reasoning",
+      "path": "templates/finance-cfo/cfo-finance/SKILL.md"
+    },
+    {
+      "name": "sales-gtm-lead",
+      "suite": "sales-gtm",
+      "tier": "reasoning",
+      "path": "templates/sales-gtm/sales-gtm-lead/SKILL.md"
+    },
+    {
+      "name": "revops-cs-lead",
+      "suite": "sales-gtm",
+      "tier": "reasoning",
+      "path": "templates/sales-gtm/revops-cs-lead/SKILL.md"
+    },
+    {
+      "name": "legal-compliance-ops",
+      "suite": "legal-hr-ops",
+      "tier": "reasoning",
+      "path": "templates/legal-hr-ops/legal-compliance-ops/SKILL.md"
+    },
+    {
+      "name": "hr-people-ops",
+      "suite": "legal-hr-ops",
+      "tier": "reasoning",
+      "path": "templates/legal-hr-ops/hr-people-ops/SKILL.md"
+    }
   ]
 }
