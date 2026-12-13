@@ -357,11 +357,18 @@ test("M4: marketplace manifests consistency and npm pack --dry-run verification"
     assert.ok(!content.includes("$ARGUMENTS"));
   }
 
-  const packRes = spawnSync("npm", ["pack", "--dry-run"], {
-    cwd: REPO_ROOT,
-    encoding: "utf8",
-  });
-  assert.equal(packRes.status, 0, packRes.stderr);
+  const npmExecPath = process.env.npm_execpath;
+  const packRes = npmExecPath
+    ? spawnSync(process.execPath, [npmExecPath, "pack", "--dry-run"], {
+        cwd: REPO_ROOT,
+        encoding: "utf8",
+      })
+    : spawnSync("npm", ["pack", "--dry-run"], {
+        cwd: REPO_ROOT,
+        encoding: "utf8",
+        shell: process.platform === "win32",
+      });
+  assert.equal(packRes.status, 0, packRes.error?.message || packRes.stderr);
   const packOutput = `${packRes.stdout}\n${packRes.stderr}`;
   assert.match(packOutput, /dist\/cli\.js/);
   assert.match(packOutput, /templates\//);
