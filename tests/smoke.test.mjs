@@ -287,6 +287,19 @@ test("M1: deterministic mapper and incremental git-diff sync (uncommitted + comm
     assert.equal(incData2.mode, "incremental");
     assert.deepEqual(incData2.updatedFeatures, ["billing"]);
     assert.ok(incData2.skippedFeatures.includes("auth"));
+
+    // Unstaged modification to an existing tracked file (" M src/billing/checkout.ts" on line 1)
+    writeFileSync(
+      path.join(projectDir, "src", "billing", "checkout.ts"),
+      `/**\n * Creates Stripe checkout sessions for active plans.\n */\nexport function createCheckoutSession(planId: string) {\n  return { planId };\n}\nexport function createPortalSession(customerId: string) {\n  return { customerId };\n}\n`,
+    );
+    const incTrackedModified = runCli(["map", "--incremental", "--json"], projectDir);
+    assert.equal(incTrackedModified.status, 0, incTrackedModified.stderr);
+    const incData3 = JSON.parse(incTrackedModified.stdout);
+    assert.equal(incData3.mode, "incremental");
+    assert.deepEqual(incData3.updatedFeatures, ["billing"]);
+    assert.ok(incData3.skippedFeatures.includes("auth"));
+    assert.match(readFileSync(billingMdPath, "utf8"), /createPortalSession/);
   } finally {
     rmSync(projectDir, { recursive: true, force: true });
   }

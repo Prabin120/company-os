@@ -1,0 +1,37 @@
+name: Feature Request
+description: Propose a new IDE adapter, read-only MCP connector, playbook, or CLI improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - New IDE adapter
+        - Read-only MCP connector template
+        - Specialist role or references/ playbook
+        - Deterministic repo-mapper / benchmark
+        - Safety guardrail or PreToolUse rule
+        - CLI workflow / DX enhancement
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Use Case
+      description: What workflow pain point or token/safety gap does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Behavior
+      description: Describe the CLI flags, file layout, or skill behavior you'd expect.
+    validations:
+      required: true
+  - type: textarea
+    id: portability
+    attributes:
+      label: Cross-IDE & Safety Considerations
+      description: Does this keep zero runtime dependencies, zero `$ARGUMENTS` lock-in, and read-only/placeholder secret defaults?

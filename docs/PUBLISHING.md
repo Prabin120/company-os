@@ -48,7 +48,7 @@ npx --yes @prabin120/company-os@latest --version
 ## 3. Submit to `skills.sh`
 
 - Point the `skills.sh` submission to `https://github.com/Prabin120/company-os` with index metadata in `manifests/skills-sh.json`.
-- Confirm all 17 skills parse with valid `name`, `description`, and `tier` frontmatter and contain zero IDE-specific `$ARGUMENTS` placeholders.
+- Confirm all 18 skills parse with valid `name`, `description`, and `tier` frontmatter and contain zero IDE-specific `$ARGUMENTS` placeholders.
 
 ## 4. Submit to Claude Code & Antigravity Marketplaces
 

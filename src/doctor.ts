@@ -54,7 +54,7 @@ function parseFrontmatter(markdown: string): Record<string, string> | null {
 }
 
 function estimateTokens(content: string): number {
-  return Math.ceil(content.length / 4);
+  return Math.ceil(content.replace(/\r\n/g, "\n").length / 4);
 }
 
 export function runDoctor(projectRoot: string): DoctorReport {

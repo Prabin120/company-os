@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "taskId": "usage-webhook-metering",
+  "title": "Usage-Based Stripe Webhook Metering",
+  "leadSpecialist": "system-architect",
+  "approvalMode": "manual",
+  "fastPathEligible": false,
+  "highRiskFlags": [
+    "billing",
+    "auth"
+  ],
+  "advisoryNotes": [
+    {
+      "specialist": "cfo-finance",
+      "round": 1,
+      "briefWords": 38,
+      "summary": "Batch daily UsageMeterDelta rollups onto the monthly invoice, enforce a 100-cent minimum billing floor to protect gross margin from Stripe processing fees, and claim stripeEventId atomically before charging.",
+      "knowledgeRefs": [
+        ".company-os/knowledge/billing.md",
+        ".company-os/knowledge/usage.md"
+      ]
+    },
+    {
+      "specialist": "security-reviewer",
+      "round": 1,
+      "briefWords": 34,
+      "summary": "Verify Stripe-Signature HMAC-SHA256 over the raw Buffer with crypto.timingSafeEqual and a <=300s timestamp window before JSON parsing; return generic 401 on failure.",
+      "knowledgeRefs": [
+        ".company-os/knowledge/auth.md",
+        ".company-os/knowledge/webhooks.md"
+      ]
+    }
+  ],
+  "waves": [
+    {
+      "waveId": 1,
+      "description": "Implement disjoint billing metering/idempotency and raw-body HMAC signature verification",
+      "tasks": [
+        {
+          "id": "wave-1-billing-metering",
+          "title": "Add idempotent usage metering and CFO floor checks",
+          "tier": "balanced",
+          "summary": "Implement atomic claimStripeEvent idempotency guard, calculateOverageCents batching, and 100-cent overage threshold per CFO advisory note.",
+          "targetFiles": [
+            "src/billing/metering.ts",
+            "src/billing/idempotency-store.ts"
+          ],
+          "readOnlyFiles": [
+            "src/billing/types.ts",
+            "src/billing/plans.ts"
+          ],
+          "knowledgeRefs": [
+            ".company-os/knowledge/billing.md"
+          ],
+          "verificationCommand": "npm run typecheck"
+        },
+        {
+          "id": "wave-1-webhook-auth",
+          "title": "Harden raw-body Stripe HMAC signature verification",
+          "tier": "fast",
+          "summary": "Verify Stripe-Signature with crypto.timingSafeEqual on raw Buffer and enforce <=300s replay tolerance before JSON parsing.",
+          "targetFiles": [
+            "src/auth/webhook-signature.ts"
+          ],
+          "readOnlyFiles": [
+            "src/billing/types.ts"
+          ],
+          "knowledgeRefs": [
+            ".company-os/knowledge/auth.md"
+          ],
+          "verificationCommand": "npm run typecheck"
+        }
+      ]
+    },
+    {
+      "waveId": 2,
+      "description": "Wire verified signature guard and idempotent metering ledger into Stripe webhook handler",
+      "tasks": [
+        {
+          "id": "wave-2-stripe-handler",
+          "title": "Integrate signature check and metering into webhook handler",
+          "tier": "balanced",
+          "summary": "Update handleStripeWebhook to verify raw payload first, claim event idempotently, record metered deltas, and return generic 401 on invalid signatures.",
+          "targetFiles": [
+            "src/webhooks/stripe-handler.ts"
+          ],
+          "readOnlyFiles": [
+            "src/billing/metering.ts",
+            "src/billing/idempotency-store.ts",
+            "src/auth/webhook-signature.ts"
+          ],
+          "knowledgeRefs": [
+            ".company-os/knowledge/webhooks.md",
+            ".company-os/knowledge/billing.md"
+          ],
+          "verificationCommand": "npm run typecheck"
+        }
+      ]
+    },
+    {
+      "waveId": 3,
+      "description": "Verify end-to-end metering, replay rejection, and idempotent retry behavior",
+      "tasks": [
+        {
+          "id": "wave-3-metering-tests",
+          "title": "Add webhook metering and security integration tests",
+          "tier": "fast",
+          "summary": "Test HMAC replay window rejection, duplicate Stripe event idempotency, and CFO minimum overage aggregation rules.",
+          "targetFiles": [
+            "tests/billing-webhooks.test.mjs"
+          ],
+          "readOnlyFiles": [
+            "src/webhooks/stripe-handler.ts",
+            "src/billing/metering.ts",
+            "src/auth/webhook-signature.ts"
+          ],
+          "knowledgeRefs": [
+            ".company-os/knowledge/tests.md"
+          ],
+          "verificationCommand": "npm test"
+        }
+      ]
+    }
+  ],
+  "verificationSummary": "Run npm run typecheck && npm test, then sync knowledge maps via npx @prabin120/company-os map --incremental."
+}
