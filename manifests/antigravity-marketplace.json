@@ -2,7 +2,7 @@
   "name": "company-os",
   "package": "@prabin120/company-os",
   "displayName": "Company OS — Cross-IDE AI Company Suite",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "license": "MIT",
   "repository": "https://github.com/Prabin120/company-os",
   "description": "Progressive-disclosure AI company departments with 0-token vault toggling, deterministic repo-mapper, disjoint worker execution waves, and deterministic PreToolUse safety guardrails.",

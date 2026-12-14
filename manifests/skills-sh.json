@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "package": "@prabin120/company-os",
   "bin": "company-os",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "repository": "https://github.com/Prabin120/company-os",
   "license": "MIT",
   "installCommand": "npx @prabin120/company-os init",
