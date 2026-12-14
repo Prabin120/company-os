@@ -1,6 +1,6 @@
 {
   "name": "@prabin120/company-os",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Cross-IDE AI Company Suite plugin for planning and execution with progressive-disclosure mapping, bounded boardroom consultation, and 3-layer safety guardrails.",
   "type": "module",
   "license": "MIT",
