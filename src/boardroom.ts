@@ -129,6 +129,9 @@ export function renderAdvisoryNote(opts: RenderAdvisoryNoteOptions): string {
   ].join("\n");
 }
 
+export const PLAN_PLACEHOLDER_MARKER =
+  "_Summarize the problem, non-goals, and acceptance criteria grounded in inspected files._";
+
 export function scaffoldPlanWorkspace(
   projectRoot: string,
   opts: ScaffoldPlanOptions,
@@ -145,6 +148,7 @@ export function scaffoldPlanWorkspace(
   const planPath = path.join(planDir, "plan.md");
   const handoffPath = path.join(planDir, "handoff.json");
   const approvalMode = opts.approvalMode ?? opts.config?.approvalMode ?? "manual";
+  const createdAt = new Date().toISOString();
   const knowledgeList =
     opts.knowledgeRefs && opts.knowledgeRefs.length > 0
       ? opts.knowledgeRefs.map((k) => `.company-os/knowledge/${k.replace(/\.md$/, "")}.md`)
@@ -194,18 +198,25 @@ export function scaffoldPlanWorkspace(
     "",
     `- **Task ID**: \`${opts.taskId}\``,
     `- **Lead Specialist**: \`${opts.leadSpecialist}\` (\`tier: reasoning\`, read-only on source)`,
+    `- **Status**: \`draft\` (saved during analysis — before approval & implementation)`,
+    `- **Created At**: \`${createdAt}\``,
     `- **Approval Mode**: \`${approvalMode}\``,
     `- **Knowledge Maps**: ${knowledgeList.map((k) => `\`${k}\``).join(", ")}`,
     "",
     "## Goal & Scope",
-    "_Summarize the problem, non-goals, and acceptance criteria grounded in inspected files._",
+    PLAN_PLACEHOLDER_MARKER,
+    "",
+    "## Analysis & Planning Trace",
+    "- **Request**: _Original user request / goal._",
+    "- **Inspected Maps & Files**: _List `.company-os/knowledge/` maps and source files read during analysis._",
+    "- **Key Findings & Decisions**: _Record constraints, trade-offs, and rationale before approval._",
     "",
     "## Consulted Specialist Advisory Notes",
     advisorySection,
     "## Worker Waves & Target Files",
     "See `handoff.json` in this directory. Validate before execution:",
     `\`\`\`bash`,
-    `npx company-os validate-handoff .company-os/plans/${opts.taskId}/handoff.json --strict`,
+    `npx @prabin120/company-os validate-handoff .company-os/plans/${opts.taskId}/handoff.json --strict`,
     `\`\`\``,
     "",
     "## Risks & Verification",

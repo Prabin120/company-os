@@ -35,10 +35,10 @@ User Request
 [Lead Specialist /company-*] (tier: reasoning, read-only on source)
    ├── Reads .company-os/knowledge/INDEX.md (~300–500 tokens) + 1–2 <feature>.md maps
    ├── Optional Boardroom Consultation (max 1 round, <= 200 words per brief)
-   └── Emits .company-os/plans/<task-id>/plan.md + handoff.json
+   └── Saves .company-os/plans/<task-id>/plan.md (analysis trace + plan) + handoff.json before approval
           │
           ▼
-   [validate-handoff --strict]  (JSON Schema + disjoint targetFiles + safety check)
+   [validate-handoff --strict]  (plan.md present/populated + JSON Schema + disjoint targetFiles + safety)
           │
           ▼
    [Human Verification Gate]  (manual default; auto skips unless high-risk flags trigger)
@@ -105,8 +105,8 @@ Open your chat panel in **Antigravity, Claude Code, Cursor, Codex, or GitHub Cop
 > Need more prompt recipes per skill? Run **`npx @prabin120/company-os guide skills`** in your terminal.
 
 ### 4. Review Plan -> Reply `approve` -> Execute Waves
-1. When invoked on multi-file or strategic work, your Lead Specialist stays **read-only on application code**, reads `.company-os/knowledge/INDEX.md` + 1–2 relevant `<feature>.md` files, and writes `.company-os/plans/<task-id>/plan.md` + `handoff.json`.
-2. In `manual` mode (default), review the summary (goal, consulted Advisory Notes, exact files to touch, risk flags) and reply **`approve`** (or ask to adjust scope).
+1. When invoked on multi-file or strategic work, your Lead Specialist stays **read-only on application code**, reads `.company-os/knowledge/INDEX.md` + 1–2 relevant `<feature>.md` files, and creates & saves `.company-os/plans/<task-id>/plan.md` (with the analysis trace) + `handoff.json` on disk **during analysis, before requesting approval or implementing**.
+2. In `manual` mode (default), review the saved `plan.md` summary (goal, consulted Advisory Notes, exact files to touch, risk flags) and reply **`approve`** (or ask to adjust scope).
 3. Run `/company-wave-executor` (or confirm execution) to run disjoint parallel worker waves, execute automated tests, and refresh the codebase map via `npx @prabin120/company-os map --incremental`.
 
 ### Troubleshooting & Upgrading
@@ -296,7 +296,7 @@ npx @prabin120/company-os connectors remove stripe-readonly
 | `company-os safety-hook` | Stdin JSON `PreToolUse` safety hook for Claude Code and Antigravity (`exit 2` on block) |
 | `company-os plan-init <task-id>` | Scaffold `.company-os/plans/<task-id>/` (`plan.md`, `handoff.json`, and advisory briefs) |
 | `company-os boardroom-brief` | Enforce `<= 200`-word peer brief limit and render a compact advisory request |
-| `company-os validate-handoff <path>` | Validate `handoff.json` schema, disjoint wave scopes (`--strict`), safety, and high-risk gates |
+| `company-os validate-handoff <path>` | Validate `handoff.json` + saved `plan.md` presence/population (`--strict`), disjoint waves & safety |
 | `company-os telemetry log \| report` | Record execution events and inspect idle/worker token & cost savings |
 | `company-os doctor` | Audit cross-IDE sync, zero-token isolation, skill budgets, `references/`, adapters & connectors |
 | `company-os connectors <subcmd>` | `list`, `add <id>`, or `remove <id>` for optional read-only MCP connector templates |

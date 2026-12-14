@@ -13,9 +13,9 @@ Company OS turns your AI coding agent into a coordinated team of department spec
 2. **Codebase-Grounded Planning (Read-Only `tier: reasoning`)**
    - The Lead Specialist reads `.company-os/knowledge/INDEX.md` (~300–500 tokens) and only the 1–2 relevant `<feature>.md` files.
    - If another department's input helps (e.g., Architecture + CFO cost review), the Lead conducts a **bounded Boardroom consultation** (max 1 round, `<= 200` words per brief).
-   - Outputs `.company-os/plans/<task-id>/plan.md` and `.company-os/plans/<task-id>/handoff.json` (verified with `validate-handoff --strict`).
+   - Always creates and saves `.company-os/plans/<task-id>/plan.md` (with the analysis trace: inspected files, findings, decisions, and plan) and `handoff.json` **on disk during analysis — before requesting approval or implementing** (verified with `validate-handoff --strict`).
 3. **Human Verification Gate (`manual` Default / `auto` Option)**
-   - You receive a concise plan summary (goal, consulted Advisory Notes, exact files to touch, risk flags, and worker waves).
+   - You receive a concise summary pointing to the saved `plan.md` (goal, consulted Advisory Notes, exact files to touch, risk flags, and worker waves).
    - Reply **`approve`** (or adjust constraints) before source edits happen in `manual` mode.
    - In `auto` mode, safe plans run immediately—but high-risk changes (`db_migration`, `auth`, `billing`, `secrets`, `infra`) still pause for explicit approval.
 4. **Disjoint Worker Execution & Map Sync (`/company-wave-executor`)**

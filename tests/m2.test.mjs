@@ -124,6 +124,9 @@ test("M2: plan-init workspace scaffolding and boardroom-brief word budget", () =
     assert.ok(existsSync(path.join(planDir, "advisory-requests", "security-reviewer.md")));
 
     const planMd = readFileSync(path.join(planDir, "plan.md"), "utf8");
+    assert.match(planMd, /\*\*Status\*\*:\s*`draft`/);
+    assert.match(planMd, /\*\*Created At\*\*:\s*`\d{4}-\d{2}-\d{2}T/);
+    assert.match(planMd, /## Analysis & Planning Trace/);
     assert.match(planMd, /Advisory Note — cfo-finance/);
     assert.match(planMd, /Advisory Note — security-reviewer/);
 
@@ -272,6 +275,85 @@ test("M2: validate-handoff enforces schema, disjoint waves, boardroom bounds, sa
     assert.ok(riskData.detectedHighRiskFlags.includes("db_migration"));
     assert.ok(riskData.detectedHighRiskFlags.includes("billing"));
     assert.ok(riskData.detectedHighRiskFlags.includes("auth"));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("M2: validate-handoff requires populated sibling plan.md for workspace handoff.json", () => {
+  const dir = makeTempProject();
+  try {
+    const planRes = runCli(
+      [
+        "plan-init",
+        "plan-check",
+        "--title",
+        "Plan Persistence Check",
+        "--lead",
+        "system-architect",
+      ],
+      dir,
+    );
+    assert.equal(planRes.status, 0, planRes.stderr);
+
+    const planDir = path.join(dir, ".company-os", "plans", "plan-check");
+    const planPath = path.join(planDir, "plan.md");
+    const handoffPath = path.join(planDir, "handoff.json");
+    const scaffoldedPlan = readFileSync(planPath, "utf8");
+
+    writeFileSync(
+      handoffPath,
+      JSON.stringify(buildValidHandoff({ taskId: "plan-check" }), null, 2),
+    );
+
+    // 1. Untouched scaffold placeholder -> warning in non-strict, error in --strict
+    const unpopWarn = runCli(["validate-handoff", handoffPath, "--json"], dir);
+    assert.equal(unpopWarn.status, 0, unpopWarn.stdout);
+    assert.ok(
+      JSON.parse(unpopWarn.stdout).warnings.some((w) => w.code === "UNPOPULATED_PLAN_MD"),
+    );
+
+    const unpopStrict = runCli(
+      ["validate-handoff", handoffPath, "--strict", "--json"],
+      dir,
+    );
+    assert.equal(unpopStrict.status, 1);
+    assert.ok(
+      JSON.parse(unpopStrict.stdout).errors.some((e) => e.code === "UNPOPULATED_PLAN_MD"),
+    );
+
+    // 2. Empty plan.md -> error EMPTY_PLAN_MD
+    writeFileSync(planPath, "   \n");
+    const emptyRes = runCli(["validate-handoff", handoffPath, "--json"], dir);
+    assert.equal(emptyRes.status, 1);
+    assert.ok(
+      JSON.parse(emptyRes.stdout).errors.some((e) => e.code === "EMPTY_PLAN_MD"),
+    );
+
+    // 3. Missing plan.md -> error MISSING_PLAN_MD
+    rmSync(planPath, { force: true });
+    const missingRes = runCli(["validate-handoff", handoffPath, "--json"], dir);
+    assert.equal(missingRes.status, 1);
+    assert.ok(
+      JSON.parse(missingRes.stdout).errors.some((e) => e.code === "MISSING_PLAN_MD"),
+    );
+
+    // 4. Populated plan.md -> passes --strict
+    writeFileSync(
+      planPath,
+      scaffoldedPlan.replace(
+        "_Summarize the problem, non-goals, and acceptance criteria grounded in inspected files._",
+        "Persist plan.md and analysis trace on disk before requesting approval.",
+      ),
+    );
+    const validRes = runCli(
+      ["validate-handoff", handoffPath, "--strict", "--json"],
+      dir,
+    );
+    assert.equal(validRes.status, 0, validRes.stdout + validRes.stderr);
+    const validData = JSON.parse(validRes.stdout);
+    assert.equal(validData.valid, true);
+    assert.deepEqual(validData.errors, []);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

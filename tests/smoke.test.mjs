@@ -169,6 +169,15 @@ test("M1: init, vault/zero-token sync, custom skill preservation, enable/disable
       "utf8",
     );
     assert.match(routerMd, /Dormant suites \(0 idle tokens\):.*finance-cfo/);
+    assert.match(routerMd, /Save Plan During Analysis \(Before Approval\)/);
+    assert.match(routerMd, /\.company-os\/plans\/<task-id>\/plan\.md/);
+
+    const safetyPolicyMd = readFileSync(
+      path.join(projectDir, ".company-os", "SAFETY_POLICY.md"),
+      "utf8",
+    );
+    assert.match(safetyPolicyMd, /Save Plan & Analysis Trace Before Approval/);
+    assert.match(safetyPolicyMd, /\.company-os\/plans\/<task-id>\/plan\.md/);
 
     // Verify status, guide, and help commands
     const statusRes = runCli(["status", "--json"], projectDir);

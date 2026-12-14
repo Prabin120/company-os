@@ -171,8 +171,8 @@ export function generateCompanyHelpSkill(config: CompanyOsConfig): string {
     "",
     "## 4-Step Usage Flow",
     "1. **Start**: Type `/company-router <your goal>` (or invoke any active `/company-*` skill directly).",
-    "2. **Plan**: Lead specialist reads `.company-os/knowledge/INDEX.md` + 1–2 `<feature>.md` files and writes `.company-os/plans/<task-id>/plan.md` + `handoff.json`.",
-    "3. **Approve**: Review the plan and reply `approve` (`manual` default; high-risk edits still ask in `auto`).",
+    "2. **Plan (Save Trace First)**: Lead specialist reads `.company-os/knowledge/INDEX.md` + 1–2 `<feature>.md` files and saves `.company-os/plans/<task-id>/plan.md` (with analysis trace) + `handoff.json` before approval.",
+    "3. **Approve**: Review the saved `plan.md` and reply `approve` (`manual` default; high-risk edits still ask in `auto`).",
     "4. **Execute**: `/company-wave-executor` runs disjoint parallel workers, verifies tests, and runs `npx @prabin120/company-os map --incremental`.",
     "",
     "## Essential CLI Commands",
@@ -342,7 +342,7 @@ export function formatCliGuide(projectRoot: string, rawTopic?: string): string {
       "           Trivial 1-file fixes take the fast-path; larger tasks invoke a read-only Lead Specialist.",
     );
     lines.push(
-      "  Step 3 — Review `.company-os/plans/<task-id>/plan.md` + `handoff.json`, then reply `approve`.",
+      "  Step 3 — During analysis, the Lead saves `.company-os/plans/<task-id>/plan.md` (with traces) + `handoff.json` on disk; review and reply `approve`.",
     );
     lines.push(
       "  Step 4 — `/company-wave-executor` runs disjoint parallel workers, runs tests, and syncs the repo map.",

@@ -1,4 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { PLAN_PLACEHOLDER_MARKER } from "./boardroom.js";
 import type { CompanyOsConfig } from "./config.js";
 import type { ApprovalMode, ModelTier } from "./registry.js";
 import {
@@ -810,5 +812,42 @@ export function validateHandoffFile(
     };
   }
 
-  return validateHandoff(parsed, options);
+  const result = validateHandoff(parsed, options);
+
+  if (path.basename(filePath) === "handoff.json") {
+    const planPath = path.join(path.dirname(filePath), "plan.md");
+    if (!existsSync(planPath)) {
+      result.errors.push({
+        severity: "error",
+        code: "MISSING_PLAN_MD",
+        message: `Missing plan artifact "${planPath}". Save the analysis and plan to plan.md before requesting approval or executing waves.`,
+        path: planPath,
+      });
+    } else {
+      const planContent = readFileSync(planPath, "utf8").trim();
+      if (planContent.length === 0) {
+        result.errors.push({
+          severity: "error",
+          code: "EMPTY_PLAN_MD",
+          message: `Plan artifact "${planPath}" is empty. Write the analysis, planning trace, and plan to plan.md before approval and implementation.`,
+          path: planPath,
+        });
+      } else if (planContent.includes(PLAN_PLACEHOLDER_MARKER)) {
+        const issue: ValidationIssue = {
+          severity: options.strict ? "error" : "warning",
+          code: "UNPOPULATED_PLAN_MD",
+          message: `Plan artifact "${planPath}" still contains untouched scaffold placeholder text. Save the real analysis and plan into plan.md before requesting approval or implementing.`,
+          path: planPath,
+        };
+        if (options.strict) {
+          result.errors.push(issue);
+        } else {
+          result.warnings.push(issue);
+        }
+      }
+    }
+    result.valid = result.errors.length === 0;
+  }
+
+  return result;
 }

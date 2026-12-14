@@ -25,6 +25,7 @@ The agent must NEVER execute these commands or modify these paths. Instead, outp
 - External deploys, publishes, or outbound side effects (`terraform apply`, `kubectl delete`, `npm publish`, `vercel --prod`, `sendmail`, external mutating `curl -X POST/PUT/DELETE`, live `stripe` writes)
 
 ## 2. Role & Tool Guardrails
+- **Save Plan & Analysis Trace Before Approval**: During analysis and planning — BEFORE requesting user `approve` or modifying application code — always create and save `.company-os/plans/<task-id>/plan.md` (with request, inspected files/maps, decisions, and plan) on disk. Never keep plans only in chat.
 - **Planning specialists (`tier: reasoning`)** are strictly read-only on application source code and may write only inside `.company-os/plans/<task-id>/`.
 - **Execution workers (`tier: balanced` | `fast`)** must only edit `targetFiles` listed in their assigned task inside `handoff.json`, must read target files before editing, and must pass their `verificationCommand`.
-- Validate every `handoff.json` with `npx company-os validate-handoff <path>` before execution.
+- Validate every plan workspace with `npx @prabin120/company-os validate-handoff .company-os/plans/<task-id>/handoff.json --strict` (verifies both saved `plan.md` and `handoff.json`) before execution.

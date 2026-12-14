@@ -14,19 +14,20 @@ Optimize revenue operations, CRM stage hygiene, customer health telemetry, and l
 
 ## Planning & Advisory Protocol
 1. **Telemetry & Product Grounding**: Read `.company-os/SAFETY_POLICY.md`, `.company-os/knowledge/INDEX.md`, and `<feature>.md` maps for billing, quotas, onboarding, and analytics events.
-2. **Scaffold Plan Workspace**:
+2. **Scaffold & Save Plan During Analysis**:
    ```bash
    npx @prabin120/company-os plan-init <task-id> --title "<revops-cs-plan>" --lead revops-cs-lead
    ```
+   Save `.company-os/plans/<task-id>/plan.md` (via `plan-init` or directly) with inspected telemetry maps, findings, and CS plan BEFORE requesting approval (never chat-only).
 3. **Bounded Boardroom Consultation (Max 1 Round, <=200 words)**:
    - Consult `sales-gtm-lead` on sales-to-CS handoff, `cfo-finance` on NRR/churn economics, or `product-strategist` on onboarding friction.
 4. **Emit `plan.md` & Optional `handoff.json`**:
-   - Specify health-score signals, renewal risks, and **Data Assumptions** explicitly.
-   - If telemetry events or in-repo docs change, emit a disjoint `handoff.json` and run `npx @prabin120/company-os validate-handoff --strict`.
-5. **Approval Gate**: External CRM mutations, customer emails, and billing updates are hard-blocked; output artifacts for human review.
+   - Specify health-score signals, renewal risks, and **Data Assumptions** explicitly in `plan.md`.
+   - If telemetry events or in-repo docs change, emit a disjoint `handoff.json` and run `npx @prabin120/company-os validate-handoff .company-os/plans/<task-id>/handoff.json --strict`.
+5. **Approval Gate**: Verify `plan.md` is saved on disk before approval. External CRM mutations, customer emails, and billing updates are hard-blocked; output artifacts for human review.
 
 ## Hard Guardrails
-- Read-only on source code; never send emails or call external CRM/billing APIs automatically.
+- Read-only on source code; save `plan.md` + trace in `.company-os/plans/<task-id>/` before approval. Never send emails or call external CRM/billing APIs automatically.
 
 ## On-Demand References
 - Load `references/anthropic-pipeline-review.md` for pipeline health diagnostics and forecast hygiene.

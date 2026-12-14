@@ -84,14 +84,20 @@ test("M3/M4: 5-IDE adapters generation, cleanup on IDE removal, and deep referen
     assert.ok(existsSync(codexToml));
     assert.ok(existsSync(copilotMd));
 
-    assert.match(readFileSync(cursorMdc, "utf8"), /alwaysApply: true/);
+    const cursorContent = readFileSync(cursorMdc, "utf8");
+    assert.match(cursorContent, /alwaysApply: true/);
+    assert.match(cursorContent, /Save Plan Before Approval/);
+    assert.match(cursorContent, /\.company-os\/plans\/<task-id>\/plan\.md/);
     const codexContent = readFileSync(codexToml, "utf8");
     assert.match(codexContent, /\[company_os\]/);
     assert.match(codexContent, /\[agents\."company-help"\]/);
     assert.match(codexContent, /\[agents\."company-system-architect"\]/);
     assert.match(codexContent, /\[agents\."company-cfo-finance"\]/);
     assert.doesNotMatch(codexContent, /\[agents\."company-ceo-strategist"\]/);
-    assert.match(readFileSync(copilotMd, "utf8"), /SAFETY_POLICY\.md/);
+    const copilotContent = readFileSync(copilotMd, "utf8");
+    assert.match(copilotContent, /SAFETY_POLICY\.md/);
+    assert.match(copilotContent, /Save Plan Before Approval/);
+    assert.match(copilotContent, /\.company-os\/plans\/<task-id>\/plan\.md/);
 
     // Check all 7 department suites in vault have references/*.md
     for (const suiteId of getAllSuiteIds()) {

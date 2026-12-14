@@ -10,16 +10,16 @@ read_only_source: false
 Carry out a validated `.company-os/plans/<task-id>/handoff.json` contract safely, maximizing parallel throughput on disjoint files while honoring safety guardrails.
 
 ## Inputs
-- Path to `.company-os/plans/<task-id>/handoff.json` (or `<task-id>`).
-- Explicit user approval confirmation when required (`manual` mode or high-risk flags).
+- `.company-os/plans/<task-id>/` (`plan.md` + `handoff.json`).
+- Explicit user `approve` confirmation when required (`manual` or high-risk).
 
 ## Pre-Flight Gate
-1. Read `.company-os/SAFETY_POLICY.md` and `.company-os/config.json`.
-2. Run strict contract validation before executing any wave:
+1. Read `.company-os/SAFETY_POLICY.md`, `.company-os/config.json`, and verify `.company-os/plans/<task-id>/plan.md` exists and is populated.
+2. Run strict validation (verifies `plan.md` & `handoff.json`):
    ```bash
    npx @prabin120/company-os validate-handoff .company-os/plans/<task-id>/handoff.json --strict
    ```
-3. Halt immediately if validation fails or if `effectiveApprovalRequired` is true and the user has not explicitly replied `approve`.
+3. Halt if `plan.md` is missing/unpopulated, validation fails, or `effectiveApprovalRequired` is true without explicit `approve`.
 
 ## Execution Loop
 For each wave (`1..N`) sequentially:
