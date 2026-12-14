@@ -1,0 +1,58 @@
+name: Bug Report
+description: Report a CLI error, IDE sync bug, safety-hook mismatch, or unexpected behavior.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue in **Company OS**! Please share the details below so we can reproduce it quickly.
+  - type: input
+    id: version
+    attributes:
+      label: Company OS Version
+      description: Output of `npx @prabin120/company-os --version`
+      placeholder: "e.g. 0.2.2"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Node.js Version & OS
+      description: Output of `node -v` and your OS (macOS, Linux, Windows/WSL)
+      placeholder: "e.g. Node v22.13.0 on Ubuntu 24.04"
+    validations:
+      required: true
+  - type: checkboxes
+    id: ides
+    attributes:
+      label: Target IDE(s)
+      options:
+        - label: Claude Code
+        - label: Google Antigravity
+        - label: Cursor
+        - label: OpenAI Codex
+        - label: GitHub Copilot
+  - type: textarea
+    id: repro
+    attributes:
+      label: Command Run & Steps to Reproduce
+      description: Exact CLI command or IDE skill invocation that triggered the problem.
+      placeholder: |
+        1. Run `npx @prabin120/company-os init --preset build`
+        2. Run `npx @prabin120/company-os doctor`
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected vs. Actual Behavior
+      description: What did you expect to happen, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: doctor_output
+    attributes:
+      label: "`company-os doctor --json` / Error Logs (Optional)"
+      description: Paste relevant CLI output or stack traces (redact any sensitive paths if needed).
+      render: json

@@ -1,5 +1,5 @@
 node_modules/
 dist/
-.company-os/
+/.company-os/
 *.tsbuildinfo
 .DS_Store

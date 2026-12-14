@@ -45,12 +45,22 @@
   },
   "keywords": [
     "ai-agents",
+    "agent-skills",
     "skills",
     "claude-code",
+    "claude-code-plugin",
     "antigravity",
     "cursor",
     "codex",
+    "openai-codex",
     "copilot",
+    "github-copilot",
+    "multi-agent",
+    "mcp",
+    "guardrails",
+    "workflow",
+    "developer-tools",
+    "cli",
     "company-os"
   ]
 }

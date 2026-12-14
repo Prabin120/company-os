@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions, Ideas & Show-and-Tell
+    url: https://github.com/Prabin120/company-os/discussions
+    about: Ask usage questions or discuss architecture ideas in GitHub Discussions.
+  - name: Contribution Guidelines
+    url: https://github.com/Prabin120/company-os/blob/main/CONTRIBUTING.md
+    about: Read local dev setup, 700-token skill budgets, and MIT/Apache-2.0 attribution rules before submitting a PR.

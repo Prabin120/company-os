@@ -433,13 +433,18 @@ function analyzeFile(projectRoot: string, relPosixPath: string): FileEntrySummar
   };
 }
 
-function runGit(projectRoot: string, args: string[]): string | null {
+function runGit(
+  projectRoot: string,
+  args: string[],
+  preserveLeadingWhitespace = false,
+): string | null {
   try {
-    return execFileSync("git", args, {
+    const out = execFileSync("git", args, {
       cwd: projectRoot,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
-    }).trim();
+    });
+    return preserveLeadingWhitespace ? out.replace(/[\r\n]+$/, "") : out.trim();
   } catch {
     return null;
   }
@@ -492,7 +497,7 @@ function parseGitDiffAndStatusPaths(
     }
   }
 
-  const statusOut = runGit(projectRoot, ["status", "--porcelain", "-uall"]);
+  const statusOut = runGit(projectRoot, ["status", "--porcelain", "-uall"], true);
   if (statusOut !== null) {
     for (const line of statusOut.split(/\r?\n/)) {
       if (line.length < 4) {
