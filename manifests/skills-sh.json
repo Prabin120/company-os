@@ -58,10 +58,10 @@
   ],
   "skills": [
     {
-      "name": "repo-mapper",
+      "name": "company-help",
       "suite": "core",
       "tier": "fast",
-      "path": "templates/core/repo-mapper/SKILL.md"
+      "generated": true
     },
     {
       "name": "company-router",
@@ -70,91 +70,97 @@
       "generated": true
     },
     {
-      "name": "wave-executor",
+      "name": "company-repo-mapper",
+      "suite": "core",
+      "tier": "fast",
+      "path": "templates/core/repo-mapper/SKILL.md"
+    },
+    {
+      "name": "company-wave-executor",
       "suite": "core",
       "tier": "balanced",
       "path": "templates/core/wave-executor/SKILL.md"
     },
     {
-      "name": "system-architect",
+      "name": "company-system-architect",
       "suite": "eng-architect",
       "tier": "reasoning",
       "path": "templates/eng-architect/system-architect/SKILL.md"
     },
     {
-      "name": "security-reviewer",
+      "name": "company-security-reviewer",
       "suite": "eng-architect",
       "tier": "reasoning",
       "path": "templates/eng-architect/security-reviewer/SKILL.md"
     },
     {
-      "name": "devops-lead",
+      "name": "company-devops-lead",
       "suite": "eng-architect",
       "tier": "reasoning",
       "path": "templates/eng-architect/devops-lead/SKILL.md"
     },
     {
-      "name": "product-strategist",
+      "name": "company-product-strategist",
       "suite": "product-design",
       "tier": "reasoning",
       "path": "templates/product-design/product-strategist/SKILL.md"
     },
     {
-      "name": "ui-ux-designer",
+      "name": "company-ui-ux-designer",
       "suite": "product-design",
       "tier": "reasoning",
       "path": "templates/product-design/ui-ux-designer/SKILL.md"
     },
     {
-      "name": "cmo-growth",
+      "name": "company-cmo-growth",
       "suite": "marketing-growth",
       "tier": "reasoning",
       "path": "templates/marketing-growth/cmo-growth/SKILL.md"
     },
     {
-      "name": "seo-cro-planner",
+      "name": "company-seo-cro-planner",
       "suite": "marketing-growth",
       "tier": "reasoning",
       "path": "templates/marketing-growth/seo-cro-planner/SKILL.md"
     },
     {
-      "name": "ceo-strategist",
+      "name": "company-ceo-strategist",
       "suite": "exec-csuite",
       "tier": "reasoning",
       "path": "templates/exec-csuite/ceo-strategist/SKILL.md"
     },
     {
-      "name": "coo-operations",
+      "name": "company-coo-operations",
       "suite": "exec-csuite",
       "tier": "reasoning",
       "path": "templates/exec-csuite/coo-operations/SKILL.md"
     },
     {
-      "name": "cfo-finance",
+      "name": "company-cfo-finance",
       "suite": "finance-cfo",
       "tier": "reasoning",
       "path": "templates/finance-cfo/cfo-finance/SKILL.md"
     },
     {
-      "name": "sales-gtm-lead",
+      "name": "company-sales-gtm-lead",
       "suite": "sales-gtm",
       "tier": "reasoning",
       "path": "templates/sales-gtm/sales-gtm-lead/SKILL.md"
     },
     {
-      "name": "revops-cs-lead",
+      "name": "company-revops-cs-lead",
       "suite": "sales-gtm",
       "tier": "reasoning",
       "path": "templates/sales-gtm/revops-cs-lead/SKILL.md"
     },
     {
-      "name": "legal-compliance-ops",
+      "name": "company-legal-compliance-ops",
       "suite": "legal-hr-ops",
       "tier": "reasoning",
       "path": "templates/legal-hr-ops/legal-compliance-ops/SKILL.md"
     },
     {
-      "name": "hr-people-ops",
+      "name": "company-hr-people-ops",
       "suite": "legal-hr-ops",
       "tier": "reasoning",
       "path": "templates/legal-hr-ops/hr-people-ops/SKILL.md"

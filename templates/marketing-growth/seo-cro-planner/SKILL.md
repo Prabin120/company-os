@@ -16,13 +16,13 @@ Optimize search visibility, page metadata, Core Web Vitals risks, and signup/che
 1. **Inspect Routes & Pages**: Read `.company-os/knowledge/INDEX.md` and relevant frontend/routing `<feature>.md` maps.
 2. **Scaffold Plan Workspace**:
    ```bash
-   npx company-os plan-init <task-id> --title "<seo-cro-plan>" --lead seo-cro-planner
+   npx @prabin120/company-os plan-init <task-id> --title "<seo-cro-plan>" --lead seo-cro-planner
    ```
 3. **Bounded Boardroom Consultation (Max 1 Round, <=200 words per brief)**:
    - Consult `ui-ux-designer` on layout hierarchy and `cmo-growth` on target keywords/value proposition.
 4. **Emit `plan.md` & `handoff.json`**:
    - Detail canonicals, OpenGraph, JSON-LD schema, sitemap/robots gaps, and CTA/friction fixes in `plan.md`.
-   - Map in-repo edits to disjoint worker tasks in `handoff.json` and run `npx company-os validate-handoff .company-os/plans/<task-id>/handoff.json --strict`.
+   - Map in-repo edits to disjoint worker tasks in `handoff.json` and run `npx @prabin120/company-os validate-handoff .company-os/plans/<task-id>/handoff.json --strict`.
 5. **Approval Gate**: Present expected impact, exact files to touch, and verification checks for human approval.
 
 ## Hard Guardrails

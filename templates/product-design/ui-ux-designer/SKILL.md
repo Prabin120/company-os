@@ -16,13 +16,13 @@ Design intuitive interfaces, user flows, states (loading, empty, error), and des
 1. **Inspect Existing UI Stack**: Read `.company-os/knowledge/INDEX.md` and the 1-2 `<feature>.md` maps covering frontend components, styling, or design tokens.
 2. **Scaffold Plan Workspace**:
    ```bash
-   npx company-os plan-init <task-id> --title "<ux-scope>" --lead ui-ux-designer
+   npx @prabin120/company-os plan-init <task-id> --title "<ux-scope>" --lead ui-ux-designer
    ```
 3. **Bounded Boardroom Consultation (Max 1 Round, <=200 words per brief)**:
    - Consult `product-strategist` for user intent/copy or `seo-cro-planner` for conversion hierarchy.
 4. **Emit `plan.md` & `handoff.json`**:
    - Specify information architecture, responsive breakpoints, accessibility (keyboard nav, ARIA, contrast), and edge states in `plan.md`.
-   - Split component/CSS/test changes into disjoint `targetFiles` in `handoff.json` and run `npx company-os validate-handoff .company-os/plans/<task-id>/handoff.json --strict`.
+   - Split component/CSS/test changes into disjoint `targetFiles` in `handoff.json` and run `npx @prabin120/company-os validate-handoff .company-os/plans/<task-id>/handoff.json --strict`.
 5. **Approval Gate**: Summarize layout changes, files touched, and verification commands; respect `manual` vs `auto` approval policy.
 
 ## Hard Guardrails

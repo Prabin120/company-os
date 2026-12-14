@@ -16,7 +16,7 @@ Design repeatable sales motions, qualification criteria, objection handling, and
 1. **Verify Product & Plan Tiers**: Read `.company-os/knowledge/INDEX.md` and `<feature>.md` maps for billing, onboarding, auth/RBAC, and integrations so sales promises match real code.
 2. **Scaffold Plan Workspace**:
    ```bash
-   npx company-os plan-init <task-id> --title "<gtm-motion>" --lead sales-gtm-lead
+   npx @prabin120/company-os plan-init <task-id> --title "<gtm-motion>" --lead sales-gtm-lead
    ```
 3. **Bounded Boardroom Consultation (Max 1 Round, <=200 words per brief)**:
    - Consult `cfo-finance` on discounting/ACV guardrails, `cmo-growth` on MQL-to-SQL handoff, or `legal-compliance-ops` on enterprise security/MSA requirements.

@@ -109,25 +109,40 @@ test("M1: init, vault/zero-token sync, custom skill preservation, enable/disable
       assert.ok(vaultSuites.includes(expectedSuite), `Missing vault suite ${expectedSuite}`);
     }
 
-    // Active IDE folders contain ONLY enabled skills + custom user skills
+    // Active IDE folders contain ONLY enabled /company-* skills + custom user skills
     const claudeSkills = readdirSync(path.join(projectDir, ".claude", "skills"));
     const agentSkills = readdirSync(path.join(projectDir, ".agents", "skills"));
     for (const enabledSkill of [
-      "repo-mapper",
+      "company-help",
       "company-router",
-      "wave-executor",
-      "system-architect",
-      "security-reviewer",
-      "devops-lead",
-      "product-strategist",
-      "ui-ux-designer",
+      "company-repo-mapper",
+      "company-wave-executor",
+      "company-system-architect",
+      "company-security-reviewer",
+      "company-devops-lead",
+      "company-product-strategist",
+      "company-ui-ux-designer",
     ]) {
       assert.ok(claudeSkills.includes(enabledSkill), `Missing claude skill ${enabledSkill}`);
       assert.ok(agentSkills.includes(enabledSkill), `Missing agent skill ${enabledSkill}`);
     }
+    assert.ok(
+      existsSync(
+        path.join(
+          projectDir,
+          ".agents",
+          "skills",
+          "company-help",
+          "references",
+          "usage-guide.md",
+        ),
+      ),
+      "company-help should include references/usage-guide.md",
+    );
     assert.ok(claudeSkills.includes("my-custom-skill"), "Custom user skill must be preserved");
-    assert.ok(!claudeSkills.includes("cfo-finance"), "Dormant skill must not be in .claude/skills");
-    assert.ok(!agentSkills.includes("cfo-finance"), "Dormant skill must not be in .agents/skills");
+    assert.ok(!claudeSkills.includes("company-cfo-finance"), "Dormant skill must not be in .claude/skills");
+    assert.ok(!claudeSkills.includes("cfo-finance"), "Legacy unprefixed skill must not be in .claude/skills");
+    assert.ok(!agentSkills.includes("company-cfo-finance"), "Dormant skill must not be in .agents/skills");
 
     // Native plugin adapters generated
     assert.ok(existsSync(path.join(projectDir, ".claude-plugin", "plugin.json")));
@@ -137,13 +152,17 @@ test("M1: init, vault/zero-token sync, custom skill preservation, enable/disable
       ),
     );
 
-    // No $ARGUMENTS anywhere in synced skills, and company-router lists dormant suites
+    // No $ARGUMENTS anywhere in synced skills, active skills declare name: company-* & Company OS description
     for (const skill of agentSkills) {
       const skillMd = readFileSync(
         path.join(projectDir, ".agents", "skills", skill, "SKILL.md"),
         "utf8",
       );
       assert.ok(!skillMd.includes("$ARGUMENTS"), `${skill} must not use $ARGUMENTS`);
+      if (skill.startsWith("company-")) {
+        assert.match(skillMd, new RegExp(`^name: ${skill}\\r?$`, "m"));
+        assert.match(skillMd, /^description: Company OS \(/m);
+      }
     }
     const routerMd = readFileSync(
       path.join(projectDir, ".agents", "skills", "company-router", "SKILL.md"),
@@ -151,17 +170,36 @@ test("M1: init, vault/zero-token sync, custom skill preservation, enable/disable
     );
     assert.match(routerMd, /Dormant suites \(0 idle tokens\):.*finance-cfo/);
 
+    // Verify status, guide, and help commands
+    const statusRes = runCli(["status", "--json"], projectDir);
+    assert.equal(statusRes.status, 0, statusRes.stderr);
+    const statusJson = JSON.parse(statusRes.stdout);
+    assert.ok(statusJson.activeSkills.includes("company-help"));
+    assert.ok(statusJson.activeSkills.includes("company-system-architect"));
+
+    const guideRes = runCli(["guide"], projectDir);
+    assert.equal(guideRes.status, 0, guideRes.stderr);
+    assert.match(guideRes.stdout, /\/company-system-architect/);
+
+    const guideSkillsRes = runCli(["guide", "skills"], projectDir);
+    assert.equal(guideSkillsRes.status, 0, guideSkillsRes.stderr);
+    assert.match(guideSkillsRes.stdout, /Try: \/company-router/);
+
+    const helpRes = runCli(["help"], projectDir);
+    assert.equal(helpRes.status, 0, helpRes.stderr);
+    assert.match(helpRes.stdout, /\/company-help/);
+
     // Enable finance-cfo
     const enableRes = runCli(["enable", "finance-cfo", "--json"], projectDir);
     assert.equal(enableRes.status, 0, enableRes.stderr);
-    assert.ok(existsSync(path.join(projectDir, ".claude", "skills", "cfo-finance", "SKILL.md")));
-    assert.ok(existsSync(path.join(projectDir, ".agents", "skills", "cfo-finance", "SKILL.md")));
+    assert.ok(existsSync(path.join(projectDir, ".claude", "skills", "company-cfo-finance", "SKILL.md")));
+    assert.ok(existsSync(path.join(projectDir, ".agents", "skills", "company-cfo-finance", "SKILL.md")));
 
     // Disable finance-cfo -> deleted from active IDE dirs, still in vault
     const disableRes = runCli(["disable", "finance-cfo", "--json"], projectDir);
     assert.equal(disableRes.status, 0, disableRes.stderr);
-    assert.ok(!existsSync(path.join(projectDir, ".claude", "skills", "cfo-finance")));
-    assert.ok(!existsSync(path.join(projectDir, ".agents", "skills", "cfo-finance")));
+    assert.ok(!existsSync(path.join(projectDir, ".claude", "skills", "company-cfo-finance")));
+    assert.ok(!existsSync(path.join(projectDir, ".agents", "skills", "company-cfo-finance")));
     assert.ok(
       existsSync(
         path.join(projectDir, ".company-os", "suites", "finance-cfo", "cfo-finance", "SKILL.md"),

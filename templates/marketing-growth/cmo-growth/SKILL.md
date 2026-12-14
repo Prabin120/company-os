@@ -16,7 +16,7 @@ Create go-to-market positioning, launch plans, landing page copy specs, and acqu
 1. **Verify Shipped Capabilities**: Read `.company-os/knowledge/INDEX.md` and relevant `<feature>.md` maps (plus pricing/billing or landing-page maps) so messaging never promises unbuilt features.
 2. **Scaffold Plan Workspace**:
    ```bash
-   npx company-os plan-init <task-id> --title "<campaign>" --lead cmo-growth
+   npx @prabin120/company-os plan-init <task-id> --title "<campaign>" --lead cmo-growth
    ```
 3. **Bounded Boardroom Consultation (Max 1 Round, <=200 words per brief)**:
    - Consult `system-architect` on launch readiness, `cfo-finance` on CAC/payback/pricing tiers, or `sales-gtm-lead` on outbound alignment.

@@ -9,11 +9,13 @@ import {
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { type CompanyOsConfig, getCompanyOsDir } from "./config.js";
+import { generateCompanyHelpSkill } from "./guide.js";
 import { HANDOFF_JSON_SCHEMA } from "./handoff.js";
 import {
   SUITES,
   type SuiteId,
   estimateIdleTokens,
+  getActiveSkillName,
   getAllSpecialistNames,
   getAllSuiteIds,
   resolveActiveSkillDirs,
@@ -74,6 +76,35 @@ function loadSyncManifest(projectRoot: string): SyncManifest {
   }
 }
 
+export function transformActiveSkillMarkdown(
+  markdown: string,
+  suiteId: SuiteId,
+  activeName: string,
+): string {
+  const match = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!match || !match[1]) {
+    return markdown;
+  }
+
+  const lineEnding = markdown.includes("\r\n") ? "\r\n" : "\n";
+  const fmLines = match[1].split(/\r?\n/).map((line) => {
+    if (line.startsWith("name:")) {
+      return `name: ${activeName}`;
+    }
+    if (line.startsWith("description:")) {
+      const origDesc = line.slice("description:".length).trim();
+      if (origDesc && !origDesc.startsWith("Company OS")) {
+        return `description: Company OS (${suiteId}) — ${origDesc}`;
+      }
+      return `description: ${origDesc}`;
+    }
+    return line;
+  });
+
+  const rebuiltFm = `---${lineEnding}${fmLines.join(lineEnding)}${lineEnding}---`;
+  return `${rebuiltFm}${markdown.slice(match[0].length)}`;
+}
+
 function generateCompanyRouterSkill(config: CompanyOsConfig): string {
   const allSuites = getAllSuiteIds();
   const enabledSet = new Set<SuiteId>(config.enabledSuites);
@@ -82,7 +113,9 @@ function generateCompanyRouterSkill(config: CompanyOsConfig): string {
   const routingRows = config.enabledSuites
     .map((suiteId) => {
       const suite = SUITES[suiteId];
-      const specialists = suite.skills.join(", ");
+      const specialists = suite.skills
+        .map((skill) => `/${getActiveSkillName(skill)}`)
+        .join(", ");
       return `| \`${suiteId}\` | ${suite.roles.join(", ")} | \`${specialists}\` |`;
     })
     .join("\n");
@@ -99,7 +132,7 @@ function generateCompanyRouterSkill(config: CompanyOsConfig): string {
   return [
     "---",
     "name: company-router",
-    "description: Triage incoming requests, apply fast-path bypass for trivial edits, route complex work to enabled department leads, and prompt to enable dormant suites.",
+    "description: Company OS (core) — Triage incoming requests, apply fast-path bypass for trivial edits, route complex work to enabled /company-* department leads, and prompt to enable dormant suites.",
     "tier: balanced",
     "read_only_source: true",
     "---",
@@ -111,9 +144,10 @@ function generateCompanyRouterSkill(config: CompanyOsConfig): string {
     "## Inputs",
     "- User request or goal.",
     `- Current configuration: approvalMode=\`${config.approvalMode}\`, fastPathBypass=\`${String(config.fastPathBypass)}\`.`,
+    "- If the user asks how to use Company OS or what skills exist, point them to `/company-help` or `npx @prabin120/company-os guide`.",
     "",
     "## Active Suites",
-    "| Suite | Roles | Skills |",
+    "| Suite | Roles | Slash Skills |",
     "| --- | --- | --- |",
     routingRows,
     "",
@@ -122,8 +156,8 @@ function generateCompanyRouterSkill(config: CompanyOsConfig): string {
     "",
     "## Triage Decision Tree",
     `1. **Fast-Path Check**: ${fastPathRule}`,
-    "2. **Codebase Grounding**: Always read `.company-os/knowledge/INDEX.md` before grepping; run `npx company-os map --incremental` if stale.",
-    "3. **Specialist Routing**: Route multi-file engineering, product, design, growth, finance, GTM, or legal work to one matching active planning specialist (`tier: reasoning`).",
+    "2. **Codebase Grounding**: Always read `.company-os/knowledge/INDEX.md` before grepping; run `npx @prabin120/company-os map --incremental` if stale.",
+    "3. **Specialist Routing**: Route multi-file engineering, product, design, growth, finance, GTM, or legal work to one matching active `/company-*` planning specialist (`tier: reasoning`).",
     `4. **Boardroom Limit**: Consulted peer specialists are capped at ${config.boardroom.maxRoundsPerSpecialist} round and <=${config.boardroom.maxBriefWords} words per brief.`,
     `5. **Execution & Safety Gate**: Workers execute validated \`handoff.json\` contracts under \`.company-os/SAFETY_POLICY.md\` (hard safety guardrails always active; approvalMode=\`${config.approvalMode}\`).`,
     "",
@@ -173,9 +207,9 @@ function buildAntigravityPluginManifest(
     approvalMode: config.approvalMode,
     fastPathBypass: config.fastPathBypass,
     modelTiers: {
-      reasoning: getAllSpecialistNames(),
-      balanced: ["company-router", "wave-executor"],
-      fast: ["repo-mapper"],
+      reasoning: getAllSpecialistNames().map(getActiveSkillName),
+      balanced: ["company-router", "company-wave-executor"],
+      fast: ["company-help", "company-repo-mapper"],
     },
     hooks: {
       PreToolUse: [
@@ -203,7 +237,7 @@ function buildCursorRuleMdc(config: CompanyOsConfig): string {
     "",
     "- **Safety Policy (Always Enforced)**: Read and obey `.company-os/SAFETY_POLICY.md` in both `manual` and `auto` modes.",
     "- **Codebase Knowledge First**: Read `.company-os/knowledge/INDEX.md` before grepping; load only 1-2 relevant `<feature>.md` files.",
-    `- **Routing & Execution**: Start from \`.agents/skills/company-router/SKILL.md\` (approvalMode=\`${config.approvalMode}\`, fastPathBypass=\`${String(config.fastPathBypass)}\`).`,
+    `- **Routing & Skills**: Discover enabled \`/company-*\` skills under \`.agents/skills/company-*/\` — start with \`/company-help\` or \`/company-router\` (\`.agents/skills/company-router/SKILL.md\`, approvalMode=\`${config.approvalMode}\`, fastPathBypass=\`${String(config.fastPathBypass)}\`).`,
     `- **Enabled Suites**: ${config.enabledSuites.join(", ")}.`,
     `- **Dormant Suites (0 idle tokens)**: ${dormantSuites.length > 0 ? dormantSuites.join(", ") : "none"} — prompt user to run \`npx @prabin120/company-os enable <suite>\` if needed.`,
     "",
@@ -214,13 +248,13 @@ function getSkillTierAndMode(
   suiteId: SuiteId,
   skillName: string,
 ): { tier: string; readOnlySource: boolean } {
-  if (skillName === "repo-mapper") {
+  if (skillName === "repo-mapper" || skillName === "company-repo-mapper" || skillName === "company-help") {
     return { tier: "fast", readOnlySource: true };
   }
   if (skillName === "company-router") {
     return { tier: "balanced", readOnlySource: true };
   }
-  if (skillName === "wave-executor") {
+  if (skillName === "wave-executor" || skillName === "company-wave-executor") {
     return { tier: "balanced", readOnlySource: false };
   }
   return { tier: SUITES[suiteId].defaultTier, readOnlySource: true };
@@ -242,12 +276,13 @@ function buildCodexAgentsToml(config: CompanyOsConfig): string {
 
   for (const suiteId of config.enabledSuites) {
     for (const skillName of SUITES[suiteId].skills) {
+      const activeName = getActiveSkillName(skillName);
       const meta = getSkillTierAndMode(suiteId, skillName);
       lines.push(
-        `[agents."${skillName}"]`,
+        `[agents."${activeName}"]`,
         `suite = "${suiteId}"`,
         `tier = "${meta.tier}"`,
-        `skill_path = ".agents/skills/${skillName}/SKILL.md"`,
+        `skill_path = ".agents/skills/${activeName}/SKILL.md"`,
         `read_only_source = ${String(meta.readOnlySource)}`,
         'safety_policy = ".company-os/SAFETY_POLICY.md"',
         "",
@@ -271,7 +306,7 @@ function buildCopilotInstructions(config: CompanyOsConfig): string {
     "## Core Directives",
     "1. **Hard Safety Guardrails**: Follow `.company-os/SAFETY_POLICY.md` at all times—even in `auto` mode.",
     "2. **Progressive Discovery**: Read `.company-os/knowledge/INDEX.md` first, then open only 1-2 relevant `.company-os/knowledge/<feature>.md` files.",
-    `3. **Router & Skills**: Discover enabled skills in \`.agents/skills/\` starting with \`company-router\` (approvalMode=\`${config.approvalMode}\`, fastPathBypass=\`${String(config.fastPathBypass)}\`).`,
+    `3. **Router & Skills**: Discover enabled \`/company-*\` skills under \`.agents/skills/company-*/\` starting with \`/company-help\` or \`/company-router\` (approvalMode=\`${config.approvalMode}\`, fastPathBypass=\`${String(config.fastPathBypass)}\`).`,
     `4. **Active Suites**: ${config.enabledSuites.join(", ")}.`,
     `5. **Dormant Suites (0 idle tokens)**: ${dormantSuites.length > 0 ? dormantSuites.join(", ") : "none"} — ask the user to run \`npx @prabin120/company-os enable <suite>\` rather than improvising out-of-scope advice.`,
     "",
@@ -354,7 +389,7 @@ export function syncProject(
     }
   }
 
-  // 3. Dynamically generate company-router inside vault core/
+  // 3. Dynamically generate company-router & company-help inside vault core/
   const routerDir = path.join(vaultDir, "core", "company-router");
   mkdirSync(routerDir, { recursive: true });
   writeFileSync(
@@ -363,13 +398,26 @@ export function syncProject(
     "utf8",
   );
 
-  // 4. Determine desired active skills from enabled suites only
-  const desiredSkills: Array<{ suiteId: SuiteId; skillName: string }> = [];
-  const desiredSkillNames = new Set<string>();
+  const helpDir = path.join(vaultDir, "core", "company-help");
+  mkdirSync(helpDir, { recursive: true });
+  writeFileSync(
+    path.join(helpDir, "SKILL.md"),
+    generateCompanyHelpSkill(config),
+    "utf8",
+  );
+
+  // 4. Determine desired active skills from enabled suites only (all prefixed with company-*)
+  const desiredSkills: Array<{
+    suiteId: SuiteId;
+    skillName: string;
+    activeSkillName: string;
+  }> = [];
+  const desiredActiveSkillNames = new Set<string>();
   for (const suiteId of config.enabledSuites) {
     for (const skillName of SUITES[suiteId].skills) {
-      desiredSkills.push({ suiteId, skillName });
-      desiredSkillNames.add(skillName);
+      const activeSkillName = getActiveSkillName(skillName);
+      desiredSkills.push({ suiteId, skillName, activeSkillName });
+      desiredActiveSkillNames.add(activeSkillName);
     }
   }
 
@@ -377,13 +425,16 @@ export function syncProject(
   const activeSkillDirSet = new Set(activeSkillDirs);
   const removedSkillsSet = new Set<string>();
 
-  // Remove previously managed skills from removed IDE directories or disabled suites
+  // Remove previously managed skills from removed IDE directories, disabled suites, or legacy pre-prefix names
   for (const [prevDirRel, prevSkills] of Object.entries(
     prevManifest.managedSkillsByDir,
   )) {
     const absPrevDir = path.join(projectRoot, prevDirRel);
     for (const prevSkillName of prevSkills) {
-      if (!activeSkillDirSet.has(prevDirRel) || !desiredSkillNames.has(prevSkillName)) {
+      if (
+        !activeSkillDirSet.has(prevDirRel) ||
+        !desiredActiveSkillNames.has(prevSkillName)
+      ) {
         const targetSkillDir = path.join(absPrevDir, prevSkillName);
         if (existsSync(targetSkillDir)) {
           rmSync(targetSkillDir, { recursive: true, force: true });
@@ -393,20 +444,29 @@ export function syncProject(
     }
   }
 
-  // Sync enabled skills into each active IDE skills directory
+  // Sync enabled skills into each active IDE skills directory under company-*
   const managedSkillsByDir: Record<string, string[]> = {};
   for (const relSkillDir of activeSkillDirs) {
     const absSkillDir = path.join(projectRoot, relSkillDir);
     mkdirSync(absSkillDir, { recursive: true });
 
     const syncedNames: string[] = [];
-    for (const { suiteId, skillName } of desiredSkills) {
+    for (const { suiteId, skillName, activeSkillName } of desiredSkills) {
       const srcSkill = path.join(vaultDir, suiteId, skillName);
-      const destSkill = path.join(absSkillDir, skillName);
+      const destSkill = path.join(absSkillDir, activeSkillName);
       if (existsSync(srcSkill)) {
         rmSync(destSkill, { recursive: true, force: true });
         cpSync(srcSkill, destSkill, { recursive: true, force: true });
-        syncedNames.push(skillName);
+        const destSkillMd = path.join(destSkill, "SKILL.md");
+        if (existsSync(destSkillMd)) {
+          const transformed = transformActiveSkillMarkdown(
+            readFileSync(destSkillMd, "utf8"),
+            suiteId,
+            activeSkillName,
+          );
+          writeFileSync(destSkillMd, transformed, "utf8");
+        }
+        syncedNames.push(activeSkillName);
       }
     }
     managedSkillsByDir[relSkillDir] = syncedNames;
@@ -478,7 +538,7 @@ export function syncProject(
     vaultDir,
     vaultSuites: allSuites,
     activeSkillDirs,
-    syncedSkills: [...desiredSkillNames],
+    syncedSkills: [...desiredActiveSkillNames],
     removedSkills: [...removedSkillsSet],
     generatedAdapters,
     estimatedIdleTokens: estimateIdleTokens(config.enabledSuites),

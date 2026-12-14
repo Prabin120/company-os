@@ -323,9 +323,13 @@ export async function runInit(options: InitOptions): Promise<InitResult> {
   if (!options.quiet) {
     const allVaultTokens = totalAllSuitesIdleTokens();
     const savedTokens = allVaultTokens - sync.estimatedIdleTokens;
+    const slashSkills = sync.syncedSkills.map((s) => `/${s}`);
     output.write("\nCompany OS initialized!\n");
     output.write(`  IDEs:           ${config.ides.join(", ")}\n`);
     output.write(`  Active Suites:  ${config.enabledSuites.join(", ")}\n`);
+    output.write(
+      `  Active Skills:  ${slashSkills.length} synced (${slashSkills.join(", ")})\n`,
+    );
     output.write(
       `  Idle Overhead:  ~${sync.estimatedIdleTokens} tokens (saves ~${savedTokens} vs. all ${allVaultTokens} vault tokens)\n`,
     );
@@ -336,7 +340,18 @@ export async function runInit(options: InitOptions): Promise<InitResult> {
         `  Codebase Map:   ${map.totalFiles} files -> ${map.totalFeatures} features (.company-os/knowledge/INDEX.md, ~${map.estimatedIndexTokens} tokens)\n`,
       );
     }
+    output.write("\nHow to use Company OS in your IDE:\n");
+    output.write(
+      "  1. Open your AI IDE chat and type /company to see all active /company-* skills.\n",
+    );
+    output.write(
+      "  2. Run /company-help for an interactive guide, or /company-router <your goal> to start.\n",
+    );
+    output.write(
+      "  3. Or run in terminal: npx @prabin120/company-os guide\n",
+    );
     output.write("\nNext commands:\n");
+    output.write("  npx @prabin120/company-os guide\n");
     output.write("  npx @prabin120/company-os status\n");
     output.write("  npx @prabin120/company-os enable finance-cfo\n");
     output.write("  npx @prabin120/company-os map --incremental\n");

@@ -14,6 +14,7 @@ import {
   removeConnectorTemplate,
 } from "./connectors.js";
 import { runDoctor } from "./doctor.js";
+import { buildGuideData, formatCliGuide } from "./guide.js";
 import { validateHandoffFile } from "./handoff.js";
 import { runInit } from "./init.js";
 import { mapRepository } from "./mapper.js";
@@ -23,6 +24,7 @@ import {
   PRESETS,
   type SuiteId,
   estimateIdleTokens,
+  getActiveSkillNamesForSuites,
   getAllPresetIds,
   getAllSuiteIds,
   isValidPresetId,
@@ -57,12 +59,15 @@ Core Commands:
     --no-fast-path           Disable fast-path bypass for 1-file fixes
     --skip-map               Skip initial repository mapping
 
+  guide [topic]              Show step-by-step usage guide & active /company-* prompts
+  help [topic]               Show quick-start guide (topics: workflow|skills|presets|safety|cli)
+  sync                       Re-sync vault suites to active IDE /company-* skills & adapters
   map [--incremental]        Build or incrementally sync .company-os/knowledge/
   enable <suite...>          Enable suite(s) from vault into active IDE directories
   disable <suite...>         Disable suite(s) back to 0 idle tokens (cannot disable core)
   preset <preset-id>         Switch enabled suites to a preset
   approval <manual|auto>     Update plan verification mode
-  status                     Show active IDEs, suites, idle tokens, and config
+  status                     Show active IDEs, suites, /company-* skills, and config
   check-cmd <command...>     Check command safety (exit 0 allow, 1 approval, 2 block)
     --file <path>            Check file path safety instead of command
   safety-hook                PreToolUse stdin JSON safety hook runner (exit 2 on block)
@@ -202,7 +207,7 @@ export async function runCli(argv: string[]): Promise<number> {
   }
 
   const command = parsed.positionals[0];
-  if (!command || parsed.booleans.has("help") || command === "help") {
+  if (!command || parsed.booleans.has("help")) {
     printHelp();
     return 0;
   }
@@ -210,6 +215,57 @@ export async function runCli(argv: string[]): Promise<number> {
   const rest = parsed.positionals.slice(1);
 
   switch (command) {
+    case "guide": {
+      const topic = rest[0];
+      if (asJson) {
+        printJson(buildGuideData(projectRoot));
+      } else {
+        process.stdout.write(formatCliGuide(projectRoot, topic));
+      }
+      return 0;
+    }
+
+    case "help": {
+      const topic = rest[0];
+      if (asJson) {
+        printJson(buildGuideData(projectRoot));
+      } else {
+        process.stdout.write(formatCliGuide(projectRoot, topic));
+        if (!topic) {
+          process.stdout.write(
+            'For full CLI flags and subcommands, run "npx @prabin120/company-os --help".\n',
+          );
+        }
+      }
+      return 0;
+    }
+
+    case "sync": {
+      const config = loadConfig(projectRoot);
+      const sync = syncProject(projectRoot, config);
+      logTelemetryEvent(
+        projectRoot,
+        {
+          type: "sync",
+          notes: `synced ${sync.syncedSkills.length} /company-* skills (~${sync.estimatedIdleTokens} idle tokens)`,
+        },
+        config,
+      );
+      if (asJson) {
+        printJson({ config, sync });
+      } else {
+        process.stdout.write(
+          `Synced ${sync.syncedSkills.length} active skills (${sync.syncedSkills.map((s) => "/" + s).join(", ")}) across [${sync.activeSkillDirs.join(", ")}].\n`,
+        );
+        if (sync.removedSkills.length > 0) {
+          process.stdout.write(
+            `Cleaned up ${sync.removedSkills.length} legacy/disabled skills (${sync.removedSkills.join(", ")}).\n`,
+          );
+        }
+      }
+      return 0;
+    }
+
     case "init": {
       const result = await runInit({
         projectRoot,
@@ -320,7 +376,7 @@ export async function runCli(argv: string[]): Promise<number> {
         if (!trimmed) continue;
         if (trimmed === "core") {
           throw new Error(
-            'Cannot disable "core" suite: it provides repo-mapper, company-router, and safety wave-executor.',
+            'Cannot disable "core" suite: it provides company-help, company-router, company-repo-mapper, and company-wave-executor.',
           );
         }
         if (!isValidSuiteId(trimmed)) {
@@ -410,6 +466,7 @@ export async function runCli(argv: string[]): Promise<number> {
       const config = loadConfig(projectRoot);
       const activeTokens = estimateIdleTokens(config.enabledSuites);
       const allVaultTokens = totalAllSuitesIdleTokens();
+      const activeSkills = getActiveSkillNamesForSuites(config.enabledSuites);
       const dormant = getAllSuiteIds().filter(
         (id) => !config.enabledSuites.includes(id),
       );
@@ -419,6 +476,7 @@ export async function runCli(argv: string[]): Promise<number> {
         ides: config.ides,
         enabledSuites: config.enabledSuites,
         dormantSuites: dormant,
+        activeSkills,
         estimatedIdleTokens: activeTokens,
         allSuitesVaultTokens: allVaultTokens,
         vaultSavingsTokens: allVaultTokens - activeTokens,
@@ -437,6 +495,9 @@ export async function runCli(argv: string[]): Promise<number> {
           `  Enabled Suites: ${config.enabledSuites.join(", ")}\n`,
         );
         process.stdout.write(
+          `  Active Skills:  ${activeSkills.map((s) => "/" + s).join(", ")}\n`,
+        );
+        process.stdout.write(
           `  Dormant Suites: ${dormant.length > 0 ? dormant.join(", ") : "none"}\n`,
         );
         process.stdout.write(
@@ -444,6 +505,9 @@ export async function runCli(argv: string[]): Promise<number> {
         );
         process.stdout.write(
           `  Approval Mode:  ${config.approvalMode} | Fast Path: ${config.fastPathBypass ? "on" : "off"} | Hard Guardrails: on\n`,
+        );
+        process.stdout.write(
+          '  Tip: Type /company in your IDE chat (/company-help or /company-router), or run "npx @prabin120/company-os guide".\n',
         );
       }
       return 0;

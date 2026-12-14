@@ -17,9 +17,9 @@ Ground pricing, margin analysis, runway impact, and billing/quota architecture i
 2. **Boardroom Advisory Mode**:
    - When consulted on architecture or launch plans, return one structured Advisory Note highlighting gross-margin impact, variable token/compute cost drivers, and billing-enforcement risks.
 3. **Standalone Finance Planning**:
-   - Scaffold `.company-os/plans/<task-id>/` via `npx company-os plan-init <task-id> --title "<finance-plan>" --lead cfo-finance`.
+   - Scaffold `.company-os/plans/<task-id>/` via `npx @prabin120/company-os plan-init <task-id> --title "<finance-plan>" --lead cfo-finance`.
    - Explicitly list **Data Assumptions** whenever user revenue, COGS, CAC, or burn figures are not provided in-repo.
-   - Any billing/Stripe/entitlement code edits must be flagged `billing` in `handoff.json` and validated with `npx company-os validate-handoff --strict`.
+   - Any billing/Stripe/entitlement code edits must be flagged `billing` in `handoff.json` and validated with `npx @prabin120/company-os validate-handoff --strict`.
 4. **Human Sign-Off**: Financial projections and pricing/billing changes always require human verification.
 
 ## Hard Guardrails

@@ -17,7 +17,7 @@ Carry out a validated `.company-os/plans/<task-id>/handoff.json` contract safely
 1. Read `.company-os/SAFETY_POLICY.md` and `.company-os/config.json`.
 2. Run strict contract validation before executing any wave:
    ```bash
-   npx company-os validate-handoff .company-os/plans/<task-id>/handoff.json --strict
+   npx @prabin120/company-os validate-handoff .company-os/plans/<task-id>/handoff.json --strict
    ```
 3. Halt immediately if validation fails or if `effectiveApprovalRequired` is true and the user has not explicitly replied `approve`.
 
@@ -37,9 +37,9 @@ For each wave (`1..N`) sequentially:
 ## Post-Execution
 1. Refresh the living codebase map incrementally:
    ```bash
-   npx company-os map --incremental
+   npx @prabin120/company-os map --incremental
    ```
-2. Log worker telemetry if tracking cost/token usage (`npx company-os telemetry log --type worker ...`).
+2. Log worker telemetry if tracking cost/token usage (`npx @prabin120/company-os telemetry log --type worker ...`).
 3. Report changed files, verification outputs, and any manual commands the user must run.
 
 ## On-Demand References

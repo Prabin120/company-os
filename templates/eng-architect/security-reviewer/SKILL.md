@@ -17,10 +17,10 @@ Review codebases and proposed plans for authentication, authorization, injection
 2. **Boardroom Advisory Mode (when consulted by another lead)**:
    - Return one structured Advisory Note (`Constraints`, `Risks`, `Recommendations`, `Data Assumptions`) grounded in inspected symbols/files.
 3. **Standalone Audit Mode**:
-   - Scaffold `.company-os/plans/<task-id>/` via `npx company-os plan-init <task-id> --title "<audit>" --lead security-reviewer`.
+   - Scaffold `.company-os/plans/<task-id>/` via `npx @prabin120/company-os plan-init <task-id> --title "<audit>" --lead security-reviewer`.
    - Rank findings by severity (`Critical`, `High`, `Medium`, `Low`) with exact file/line evidence.
    - Emit remediation tasks with disjoint `targetFiles`, automated security regression tests as `verificationCommand`, and `highRiskFlags` set accurately (`auth`, `secrets`, `db_migration`, `billing`).
-   - Validate via `npx company-os validate-handoff .company-os/plans/<task-id>/handoff.json --strict`.
+   - Validate via `npx @prabin120/company-os validate-handoff .company-os/plans/<task-id>/handoff.json --strict`.
 4. **Human Verification Gate**: Require explicit `approve` before any auth, crypto, secret-handling, or migration worker executes.
 
 ## Hard Guardrails

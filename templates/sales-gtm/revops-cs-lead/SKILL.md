@@ -16,13 +16,13 @@ Optimize revenue operations, CRM stage hygiene, customer health telemetry, and l
 1. **Telemetry & Product Grounding**: Read `.company-os/SAFETY_POLICY.md`, `.company-os/knowledge/INDEX.md`, and `<feature>.md` maps for billing, quotas, onboarding, and analytics events.
 2. **Scaffold Plan Workspace**:
    ```bash
-   npx company-os plan-init <task-id> --title "<revops-cs-plan>" --lead revops-cs-lead
+   npx @prabin120/company-os plan-init <task-id> --title "<revops-cs-plan>" --lead revops-cs-lead
    ```
 3. **Bounded Boardroom Consultation (Max 1 Round, <=200 words)**:
    - Consult `sales-gtm-lead` on sales-to-CS handoff, `cfo-finance` on NRR/churn economics, or `product-strategist` on onboarding friction.
 4. **Emit `plan.md` & Optional `handoff.json`**:
    - Specify health-score signals, renewal risks, and **Data Assumptions** explicitly.
-   - If telemetry events or in-repo docs change, emit a disjoint `handoff.json` and run `npx company-os validate-handoff --strict`.
+   - If telemetry events or in-repo docs change, emit a disjoint `handoff.json` and run `npx @prabin120/company-os validate-handoff --strict`.
 5. **Approval Gate**: External CRM mutations, customer emails, and billing updates are hard-blocked; output artifacts for human review.
 
 ## Hard Guardrails

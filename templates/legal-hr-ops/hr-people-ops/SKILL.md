@@ -16,13 +16,13 @@ Build structured hiring plans, role scorecards, interview rubrics, compensation 
 1. **Context & Policy Grounding**: Read `.company-os/SAFETY_POLICY.md`, `.company-os/knowledge/INDEX.md` (to align technical role scopes with actual stack), and existing docs/handbook maps if present.
 2. **Scaffold Plan Workspace**:
    ```bash
-   npx company-os plan-init <task-id> --title "<people-ops-plan>" --lead hr-people-ops
+   npx @prabin120/company-os plan-init <task-id> --title "<people-ops-plan>" --lead hr-people-ops
    ```
 3. **Bounded Boardroom Consultation (Max 1 Round, <=200 words)**:
    - Consult `cfo-finance` on headcount budget/comp bands, `coo-operations` on capacity needs, or `legal-compliance-ops` on offer/employment compliance.
 4. **Emit `plan.md` & Optional `handoff.json`**:
    - Clearly mark external market benchmarks and salary ranges under **Data Assumptions**.
-   - Validate any in-repo docs/SOP additions with `npx company-os validate-handoff .company-os/plans/<task-id>/handoff.json --strict`.
+   - Validate any in-repo docs/SOP additions with `npx @prabin120/company-os validate-handoff .company-os/plans/<task-id>/handoff.json --strict`.
 5. **Approval Gate**: Employment offers, compensation changes, and external postings always require human review and execution.
 
 ## Hard Guardrails

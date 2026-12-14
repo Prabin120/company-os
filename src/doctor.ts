@@ -7,6 +7,7 @@ import {
 } from "./connectors.js";
 import {
   SUITES,
+  getActiveSkillName,
   getAllSuiteIds,
   resolveActiveSkillDirs,
 } from "./registry.js";
@@ -312,34 +313,63 @@ export function runDoctor(projectRoot: string): DoctorReport {
   for (const relDir of activeDirs) {
     const absDir = path.join(projectRoot, relDir);
     for (const skillName of enabledSkillNames) {
-      const skillFile = path.join(absDir, skillName, "SKILL.md");
+      const activeName = getActiveSkillName(skillName);
+      const skillFile = path.join(absDir, activeName, "SKILL.md");
       if (!existsSync(skillFile)) {
         record(
-          `ACTIVE_SYNC_${relDir}_${skillName}`,
+          `ACTIVE_SYNC_${relDir}_${activeName}`,
           "fail",
-          `Enabled skill "${skillName}" is missing from ${relDir}. Run "company-os preset" or "enable".`,
+          `Enabled skill "${activeName}" is missing from ${relDir}. Run "company-os sync" or "preset".`,
         );
       } else {
-        activeSkillsCount += 1;
+        const activeMd = readFileSync(skillFile, "utf8");
+        const activeFm = parseFrontmatter(activeMd);
+        if (!activeFm || activeFm.name !== activeName) {
+          record(
+            `ACTIVE_FRONTMATTER_NAME_${relDir}_${activeName}`,
+            "fail",
+            `Active skill "${relDir}/${activeName}/SKILL.md" must declare frontmatter "name: ${activeName}".`,
+          );
+        } else if (
+          !activeFm.description ||
+          activeFm.description.startsWith("[") ||
+          activeFm.description.startsWith("{")
+        ) {
+          record(
+            `ACTIVE_FRONTMATTER_DESC_${relDir}_${activeName}`,
+            "fail",
+            `Active skill "${relDir}/${activeName}/SKILL.md" has unsafe or empty YAML description.`,
+          );
+        } else {
+          activeSkillsCount += 1;
+        }
       }
     }
     for (const dormantSkill of disabledSkillNames) {
-      const dormantPath = path.join(absDir, dormantSkill);
+      const dormantActiveName = getActiveSkillName(dormantSkill);
+      const dormantPath = path.join(absDir, dormantActiveName);
       if (existsSync(dormantPath)) {
         record(
-          `ZERO_TOKEN_LEAK_${relDir}_${dormantSkill}`,
+          `ZERO_TOKEN_LEAK_${relDir}_${dormantActiveName}`,
           "fail",
-          `Disabled skill "${dormantSkill}" still exists in ${relDir} (leaks idle tokens).`,
+          `Disabled skill "${dormantActiveName}" still exists in ${relDir} (leaks idle tokens).`,
         );
       }
     }
   }
 
-  if (!errors.some((e) => e.startsWith("ACTIVE_SYNC") || e.startsWith("ZERO_TOKEN_LEAK"))) {
+  if (
+    !errors.some(
+      (e) =>
+        e.startsWith("ACTIVE_SYNC") ||
+        e.startsWith("ACTIVE_FRONTMATTER") ||
+        e.startsWith("ZERO_TOKEN_LEAK"),
+    )
+  ) {
     record(
       "ZERO_TOKEN_SYNC",
       "pass",
-      `Verified exact enabled skills in [${activeDirs.join(", ")}] and 0 dormant skills leaked.`,
+      `Verified exact enabled /company-* skills in [${activeDirs.join(", ")}] and 0 dormant skills leaked.`,
     );
   }
 

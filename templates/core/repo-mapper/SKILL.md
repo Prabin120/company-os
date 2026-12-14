@@ -16,11 +16,11 @@ Keep `.company-os/knowledge/INDEX.md` and per-feature `<feature>.md` maps accura
 ## Workflow
 1. Prefer incremental sync after edits or worker wave completion:
    ```bash
-   npx company-os map --incremental
+   npx @prabin120/company-os map --incremental
    ```
 2. Run a full rebuild if the map is missing or git history was rewritten:
    ```bash
-   npx company-os map
+   npx @prabin120/company-os map
    ```
 3. Report the updated features, deleted features, and estimated `INDEX.md` token count.
 

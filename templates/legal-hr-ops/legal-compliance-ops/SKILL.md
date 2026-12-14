@@ -16,13 +16,13 @@ Identify data-handling obligations, privacy/terms gaps, compliance controls (SOC
 1. **Data-Flow Grounding**: Read `.company-os/SAFETY_POLICY.md`, `.company-os/knowledge/INDEX.md`, and 1-2 `<feature>.md` files covering user data models, auth, logs, and external webhooks.
 2. **Scaffold Plan Workspace**:
    ```bash
-   npx company-os plan-init <task-id> --title "<compliance-review>" --lead legal-compliance-ops
+   npx @prabin120/company-os plan-init <task-id> --title "<compliance-review>" --lead legal-compliance-ops
    ```
 3. **Bounded Boardroom Consultation (Max 1 Round, <=200 words per brief)**:
    - Consult `security-reviewer` for technical controls/encryption or `cfo-finance` / `sales-gtm-lead` for enterprise DPA/contractual impact.
 4. **Emit `plan.md` & Optional `handoff.json`**:
    - Clearly label legal/compliance guidance as operational triage requiring qualified legal counsel sign-off.
-   - Any code/docs remediation tasks in `handoff.json` must pass `npx company-os validate-handoff --strict`.
+   - Any code/docs remediation tasks in `handoff.json` must pass `npx @prabin120/company-os validate-handoff --strict`.
 5. **Approval Gate**: Always surface regulatory risks and require human sign-off before policy or retention-code changes execute.
 
 ## Hard Guardrails

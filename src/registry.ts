@@ -65,9 +65,9 @@ export const SUITES: Record<SuiteId, SuiteDefinition> = {
     id: "core",
     name: "Core Orchestration",
     description:
-      "Router, deterministic repo-mapper, wave-executor, and hard safety guardrails.",
-    roles: ["Router", "Repo Mapper", "Wave Executor", "Safety Guard"],
-    skills: ["repo-mapper", "company-router", "wave-executor"],
+      "Help guide, router, deterministic repo-mapper, wave-executor, and hard safety guardrails.",
+    roles: ["Help Guide", "Router", "Repo Mapper", "Wave Executor", "Safety Guard"],
+    skills: ["company-help", "company-router", "repo-mapper", "wave-executor"],
     estimatedIdleTokens: 420,
     required: true,
     defaultTier: "balanced",
@@ -326,11 +326,42 @@ export function resolveActiveSkillDirs(ides: Iterable<IdeTarget>): string[] {
   return [...dirs];
 }
 
+export function getActiveSkillName(skillName: string): string {
+  return skillName.startsWith("company-") ? skillName : `company-${skillName}`;
+}
+
+export function getCanonicalSkillName(skillName: string): string {
+  if (skillName === "company-router" || skillName === "company-help") {
+    return skillName;
+  }
+  return skillName.startsWith("company-")
+    ? skillName.slice("company-".length)
+    : skillName;
+}
+
+export function getActiveSkillNamesForSuites(
+  suites: Iterable<SuiteId>,
+): string[] {
+  const normalized = normalizeSuites(suites);
+  const names: string[] = [];
+  for (const suiteId of normalized) {
+    for (const skill of SUITES[suiteId].skills) {
+      names.push(getActiveSkillName(skill));
+    }
+  }
+  return names;
+}
+
 export function getAllSpecialistNames(): string[] {
   const names: string[] = [];
   for (const suiteId of SUITE_ORDER) {
     for (const skill of SUITES[suiteId].skills) {
-      if (skill !== "repo-mapper" && skill !== "company-router" && skill !== "wave-executor") {
+      if (
+        skill !== "company-help" &&
+        skill !== "repo-mapper" &&
+        skill !== "company-router" &&
+        skill !== "wave-executor"
+      ) {
         names.push(skill);
       }
     }

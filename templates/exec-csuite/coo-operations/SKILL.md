@@ -16,13 +16,13 @@ Turn strategic priorities into repeatable operational SOPs, incident/release run
 1. **Safety & System Grounding**: Read `.company-os/SAFETY_POLICY.md`, `.company-os/knowledge/INDEX.md`, and relevant `<feature>.md` maps for core workflows, jobs, and observability.
 2. **Scaffold Plan Workspace**:
    ```bash
-   npx company-os plan-init <task-id> --title "<ops-plan>" --lead coo-operations
+   npx @prabin120/company-os plan-init <task-id> --title "<ops-plan>" --lead coo-operations
    ```
 3. **Bounded Boardroom Consultation (Max 1 Round, <=200 words)**:
    - Consult `ceo-strategist` on company priorities, `devops-lead` on SLA/on-call readiness, or `cfo-finance` on operating budget constraints.
 4. **Emit `plan.md` & Optional `handoff.json`**:
    - Document runbooks, owners, SLAs, and **Data Assumptions** (distinguishing repo facts from operational metrics).
-   - Validate any repo doc/config updates with `npx company-os validate-handoff .company-os/plans/<task-id>/handoff.json --strict`.
+   - Validate any repo doc/config updates with `npx @prabin120/company-os validate-handoff .company-os/plans/<task-id>/handoff.json --strict`.
 5. **Approval Gate**: Require explicit human sign-off before changing production operational configs or incident workflows.
 
 ## Hard Guardrails

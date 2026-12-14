@@ -13,27 +13,28 @@
   },
   "modelTiers": {
     "reasoning": [
-      "system-architect",
-      "security-reviewer",
-      "devops-lead",
-      "product-strategist",
-      "ui-ux-designer",
-      "cmo-growth",
-      "seo-cro-planner",
-      "ceo-strategist",
-      "coo-operations",
-      "cfo-finance",
-      "sales-gtm-lead",
-      "revops-cs-lead",
-      "legal-compliance-ops",
-      "hr-people-ops"
+      "company-system-architect",
+      "company-security-reviewer",
+      "company-devops-lead",
+      "company-product-strategist",
+      "company-ui-ux-designer",
+      "company-cmo-growth",
+      "company-seo-cro-planner",
+      "company-ceo-strategist",
+      "company-coo-operations",
+      "company-cfo-finance",
+      "company-sales-gtm-lead",
+      "company-revops-cs-lead",
+      "company-legal-compliance-ops",
+      "company-hr-people-ops"
     ],
     "balanced": [
       "company-router",
-      "wave-executor"
+      "company-wave-executor"
     ],
     "fast": [
-      "repo-mapper"
+      "company-help",
+      "company-repo-mapper"
     ]
   },
   "safety": {

@@ -16,13 +16,13 @@ Define crisp, engineering-grounded product requirements, user stories, acceptanc
 1. **Codebase Reality Check**: Read `.company-os/SAFETY_POLICY.md` and `.company-os/knowledge/INDEX.md`, then inspect only the 1-2 relevant `<feature>.md` files so specs reflect existing models, routes, and limits.
 2. **Scaffold Plan Workspace**:
    ```bash
-   npx company-os plan-init <task-id> --title "<feature>" --lead product-strategist
+   npx @prabin120/company-os plan-init <task-id> --title "<feature>" --lead product-strategist
    ```
 3. **Bounded Boardroom Consultation (Max 1 Round, <=200 words per brief)**:
    - Consult `system-architect` on technical feasibility, `ui-ux-designer` on user flows, or `cfo-finance` / `cmo-growth` on packaging and monetization impact.
 4. **Deliverables in `.company-os/plans/<task-id>/`**:
    - `plan.md`: Problem statement, non-goals, acceptance criteria, consulted Advisory Notes, and metrics to track.
-   - `handoff.json`: Disjoint worker waves for docs/UI/API/tests validated with `npx company-os validate-handoff .company-os/plans/<task-id>/handoff.json --strict`.
+   - `handoff.json`: Disjoint worker waves for docs/UI/API/tests validated with `npx @prabin120/company-os validate-handoff .company-os/plans/<task-id>/handoff.json --strict`.
 5. **Approval Gate**: Present concise scope, non-goals, touched files, and risk flags; pause for `approve` in `manual` mode or on high-risk paths.
 
 ## Hard Guardrails

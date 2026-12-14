@@ -53,65 +53,66 @@
     {
       "id": "core",
       "skills": [
-        "repo-mapper",
+        "company-help",
         "company-router",
-        "wave-executor"
+        "company-repo-mapper",
+        "company-wave-executor"
       ],
       "estimatedIdleTokens": 420
     },
     {
       "id": "eng-architect",
       "skills": [
-        "system-architect",
-        "security-reviewer",
-        "devops-lead"
+        "company-system-architect",
+        "company-security-reviewer",
+        "company-devops-lead"
       ],
       "estimatedIdleTokens": 320
     },
     {
       "id": "product-design",
       "skills": [
-        "product-strategist",
-        "ui-ux-designer"
+        "company-product-strategist",
+        "company-ui-ux-designer"
       ],
       "estimatedIdleTokens": 290
     },
     {
       "id": "marketing-growth",
       "skills": [
-        "cmo-growth",
-        "seo-cro-planner"
+        "company-cmo-growth",
+        "company-seo-cro-planner"
       ],
       "estimatedIdleTokens": 280
     },
     {
       "id": "exec-csuite",
       "skills": [
-        "ceo-strategist",
-        "coo-operations"
+        "company-ceo-strategist",
+        "company-coo-operations"
       ],
       "estimatedIdleTokens": 240
     },
     {
       "id": "finance-cfo",
       "skills": [
-        "cfo-finance"
+        "company-cfo-finance"
       ],
       "estimatedIdleTokens": 240
     },
     {
       "id": "sales-gtm",
       "skills": [
-        "sales-gtm-lead",
-        "revops-cs-lead"
+        "company-sales-gtm-lead",
+        "company-revops-cs-lead"
       ],
       "estimatedIdleTokens": 250
     },
     {
       "id": "legal-hr-ops",
       "skills": [
-        "legal-compliance-ops",
-        "hr-people-ops"
+        "company-legal-compliance-ops",
+        "company-hr-people-ops"
       ],
       "estimatedIdleTokens": 250
     }

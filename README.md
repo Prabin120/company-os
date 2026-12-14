@@ -8,7 +8,7 @@
 
 **Cross-IDE AI Company Suite for Claude Code, Google Antigravity, Cursor, OpenAI Codex, and GitHub Copilot.**
 
-Company OS equips your coding agent with **17 specialized roles across 8 company departments** and **72 on-demand `references/` playbooks**, while slashing idle system-prompt bloat, preventing merge conflicts across parallel subagents, grounding both technical and business decisions in your actual codebase, and enforcing **3-layer hard safety guardrails**.
+Company OS equips your coding agent with **18 specialized roles across 8 company departments** and **73 on-demand `references/` playbooks**, while slashing idle system-prompt bloat, preventing merge conflicts across parallel subagents, grounding both technical and business decisions in your actual codebase, and enforcing **3-layer hard safety guardrails**.
 
 ---
 
@@ -29,10 +29,10 @@ Company OS equips your coding agent with **17 specialized roles across 8 company
 User Request
    │
    ▼
-[company-router] ──(1-file trivial fix?)──► Fast-Path Bypass (direct safe edit)
+[/company-router] ──(1-file trivial fix?)──► Fast-Path Bypass (direct safe edit)
    │
    ▼ (complex / multi-file / strategic work)
-[Lead Specialist] (tier: reasoning, read-only on source)
+[Lead Specialist /company-*] (tier: reasoning, read-only on source)
    ├── Reads .company-os/knowledge/INDEX.md (~300–500 tokens) + 1–2 <feature>.md maps
    ├── Optional Boardroom Consultation (max 1 round, <= 200 words per brief)
    └── Emits .company-os/plans/<task-id>/plan.md + handoff.json
@@ -44,7 +44,7 @@ User Request
    [Human Verification Gate]  (manual default; auto skips unless high-risk flags trigger)
           │
           ▼
-   [wave-executor]  (sequential waves; parallel disjoint balanced/fast workers)
+   [/company-wave-executor]  (sequential waves; parallel disjoint balanced/fast workers)
           │
           ▼
    [company-os map --incremental]  (git-diff sync of affected knowledge/*.md files)
@@ -54,16 +54,16 @@ User Request
 
 ## Quick Start
 
-Run directly with `npx` in any repository:
+Run inside your target project repository with `npx`:
 
 ```bash
 npx @prabin120/company-os init
 ```
 
-Or initialize non-interactively across all 5 supported IDEs with a starter preset:
+Or initialize non-interactively with a preset and target IDEs:
 
 ```bash
-npx @prabin120/company-os init --yes --preset build --ides claude-code,antigravity,cursor,codex,copilot
+npx @prabin120/company-os init --yes --preset solo-founder --ides claude-code,antigravity,cursor,codex,copilot
 ```
 
 Or install globally to invoke the `company-os` CLI directly:
@@ -71,14 +71,59 @@ Or install globally to invoke the `company-os` CLI directly:
 ```bash
 npm install -g @prabin120/company-os
 company-os init
+company-os guide
 company-os doctor
 ```
 
 ---
 
+## How to Use Company OS (Step-by-Step)
+
+### 1. Initialize Your Repository
+Run `npx @prabin120/company-os init` inside your project root. The wizard:
+1. Detects your IDE folders (`.claude/`, `.agents/`, `.cursor/`, `.codex/`, `.github/`).
+2. Syncs **only your selected preset's skills** into active IDE directories (keeping unused suites in `.company-os/suites/` at **0 idle tokens**).
+3. Generates `.company-os/knowledge/INDEX.md` and per-feature maps deterministically with zero LLM cost.
+
+### 2. Type `/company` in Your AI IDE Chat
+Open your chat panel in **Antigravity, Claude Code, Cursor, Codex, or GitHub Copilot** and type `/company`:
+- **Every active Company OS skill starts with `/company-`**, so all installed department leads show up grouped together in your slash menu (for example, `solo-founder` gives you `/company-help`, `/company-router`, `/company-system-architect`, `/company-cfo-finance`, `/company-product-strategist`, `/company-cmo-growth`, and more).
+- Need help inside chat anytime? Run **`/company-help`** (or in your terminal run **`npx @prabin120/company-os guide`**).
+
+### 3. Copy-Paste Example Prompts
+
+| Goal | Example Prompt to Paste in Your IDE Chat |
+| --- | --- |
+| **Ask how to use it** | `/company-help What skills are active in this repo and how do I build a feature?` |
+| **Auto-route any task** | `/company-router Review our auth & billing code and recommend the safest improvements.` |
+| **1-file bug fix (fast path)** | `/company-router Fix the off-by-one bug in src/api/users.ts and run unit tests.` |
+| **Architecture + CFO review** | `/company-system-architect Plan usage-based webhook metering and consult /company-cfo-finance on unit economics.` |
+| **Security audit** | `/company-security-reviewer Threat-model our authentication, session handling, and webhook verification.` |
+| **Product PRD / UX** | `/company-product-strategist Scope an MVP PRD for team invitations grounded in existing models.` |
+| **Marketing / SEO** | `/company-cmo-growth Draft launch positioning anchored strictly in shipped codebase features.` |
+
+> Need more prompt recipes per skill? Run **`npx @prabin120/company-os guide skills`** in your terminal.
+
+### 4. Review Plan -> Reply `approve` -> Execute Waves
+1. When invoked on multi-file or strategic work, your Lead Specialist stays **read-only on application code**, reads `.company-os/knowledge/INDEX.md` + 1–2 relevant `<feature>.md` files, and writes `.company-os/plans/<task-id>/plan.md` + `handoff.json`.
+2. In `manual` mode (default), review the summary (goal, consulted Advisory Notes, exact files to touch, risk flags) and reply **`approve`** (or ask to adjust scope).
+3. Run `/company-wave-executor` (or confirm execution) to run disjoint parallel worker waves, execute automated tests, and refresh the codebase map via `npx @prabin120/company-os map --incremental`.
+
+### Troubleshooting & Upgrading
+- **Upgraded from `v0.1.0`/`v0.1.1` and only see `/company-router` when typing `/compa`?**
+  Earlier versions placed skills without the `company-` prefix (`system-architect`, `cfo-finance`, etc.). Run:
+  ```bash
+  npx @prabin120/company-os@latest sync
+  ```
+  Then reload your IDE window—all enabled skills automatically migrate to `/company-*` (plus `/company-help`), while your own custom skills stay untouched.
+- **Missing a department (like CFO or Legal)?**
+  Run `npx @prabin120/company-os status` to check dormant suites and activate one anytime with `npx @prabin120/company-os enable finance-cfo`.
+
+---
+
 ## Cross-IDE Compatibility
 
-Skills are authored once in portable Markdown/YAML (`tier: reasoning | balanced | fast`, plain-language `## Inputs`, **zero** `$ARGUMENTS` syntax) and synced cleanly to every selected platform:
+Skills are authored once in portable Markdown/YAML (`tier: reasoning | balanced | fast`, plain-language `## Inputs`, **zero** `$ARGUMENTS` syntax) and synced cleanly to every selected platform under `.claude/skills/company-*/` and `.agents/skills/company-*/`:
 
 | IDE / Agent | Active Skills Folder | Generated Native Adapter | Safety Hook Support |
 | --- | --- | --- | --- |
@@ -94,40 +139,40 @@ Skills are authored once in portable Markdown/YAML (`tier: reasoning | balanced 
 
 ## Starter Presets & Zero-Token Vault
 
-All 8 department suites live inside `.company-os/suites/`, which no IDE scans automatically. Enabling or disabling a suite copies or removes only that suite's folders from active IDE directories, dropping unused overhead to **0 tokens**:
+All 8 department suites live inside `.company-os/suites/`, which no IDE scans automatically. Enabling or disabling a suite copies or removes only that suite's `/company-*` folders from active IDE directories, dropping unused overhead to **0 tokens**:
 
-| Preset | Included Suites | Est. Idle Tokens | Best For |
-| --- | --- | ---: | --- |
-| `build` | `core`, `eng-architect`, `product-design` | ~1,030 | Day-to-day feature engineering & UX design |
-| `launch` | `core`, `marketing-growth`, `sales-gtm`, `product-design` | ~1,240 | Product launches, positioning, SEO/CRO & outbound |
-| `board` | `core`, `exec-csuite`, `finance-cfo`, `legal-hr-ops` | ~1,150 | Strategy, unit economics, compliance & hiring |
-| `solo-founder` | `core`, `eng-architect`, `product-design`, `marketing-growth`, `finance-cfo` | ~1,550 | End-to-end technical founder workflow |
-| `minimal` | `core` | ~420 | Lean router, repo mapper, and wave executor only |
+| Preset | Included Suites | Active Skills | Est. Idle Tokens | Best For |
+| --- | --- | ---: | ---: | --- |
+| `build` | `core`, `eng-architect`, `product-design` | 9 | ~1,030 | Day-to-day feature engineering & UX design |
+| `launch` | `core`, `marketing-growth`, `sales-gtm`, `product-design` | 10 | ~1,240 | Product launches, positioning, SEO/CRO & outbound |
+| `board` | `core`, `exec-csuite`, `finance-cfo`, `legal-hr-ops` | 9 | ~1,150 | Strategy, unit economics, compliance & hiring |
+| `solo-founder` | `core`, `eng-architect`, `product-design`, `marketing-growth`, `finance-cfo` | 12 | ~1,550 | End-to-end technical founder workflow |
+| `minimal` | `core` | 4 | ~420 | Help guide, router, repo mapper & wave executor only |
 
 Toggle suites dynamically at any time:
 
 ```bash
-company-os enable finance-cfo          # Copies cfo-finance into active IDE folders
-company-os disable finance-cfo         # Deletes from active IDE folders (0 idle tokens; stays in vault)
-company-os preset solo-founder         # Switches to a preset and updates company-router
+npx @prabin120/company-os enable finance-cfo    # Syncs /company-cfo-finance into active IDE folders
+npx @prabin120/company-os disable finance-cfo   # Removes from active IDE folders (0 idle tokens; stays in vault)
+npx @prabin120/company-os preset solo-founder   # Switches preset and refreshes company-router & company-help
 ```
 
 ---
 
-## Full Company Roster (8 Suites, 17 Skills, 72 Playbooks)
+## Full Company Roster (8 Suites, 18 Skills, 73 Playbooks)
 
 Every suite pairs lean `SKILL.md` entrypoints (`<= 700` tokens) with rich on-demand playbooks under `references/` adapted strictly from permissive **MIT** and **Apache-2.0** upstream projects (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). Company OS brownfield grounding, read-only planner isolation, bounded Boardroom rules, and `.company-os/SAFETY_POLICY.md` **always override** upstream prose.
 
-| Suite ID | Skills Included | Roles Covered | Est. Idle Tokens | On-Demand Playbooks |
+| Suite ID | Slash Skills (`/company-*`) | Roles Covered | Est. Idle Tokens | Playbooks |
 | --- | --- | --- | ---: | ---: |
-| `core` | `repo-mapper`, `company-router`, `wave-executor` | Router, Repo Mapper, Wave Executor, Safety Guard | ~420 | 5 |
-| `eng-architect` | `system-architect`, `security-reviewer`, `devops-lead` | System Architect, Security Reviewer, DevOps Lead | ~320 | 13 |
-| `product-design` | `product-strategist`, `ui-ux-designer` | Product Strategist (CPO), UI/UX Designer | ~290 | 10 |
-| `marketing-growth` | `cmo-growth`, `seo-cro-planner` | CMO / Growth Lead, SEO & CRO Planner | ~280 | 10 |
-| `exec-csuite` | `ceo-strategist`, `coo-operations` | CEO Strategist, COO Operations | ~240 | 8 |
-| `finance-cfo` | `cfo-finance` | CFO / Unit Economics / FP&A | ~240 | 6 |
-| `sales-gtm` | `sales-gtm-lead`, `revops-cs-lead` | CRO / Outbound / RevOps / Customer Success | ~250 | 9 |
-| `legal-hr-ops` | `legal-compliance-ops`, `hr-people-ops` | Legal Triage, SOC2/GDPR Compliance, HR & SOPs | ~250 | 11 |
+| `core` | `/company-help`, `/company-router`, `/company-repo-mapper`, `/company-wave-executor` | Help Guide, Router, Repo Mapper, Wave Executor, Safety Guard | ~420 | 6 |
+| `eng-architect` | `/company-system-architect`, `/company-security-reviewer`, `/company-devops-lead` | System Architect, Security Reviewer, DevOps Lead | ~320 | 13 |
+| `product-design` | `/company-product-strategist`, `/company-ui-ux-designer` | Product Strategist (CPO), UI/UX Designer | ~290 | 10 |
+| `marketing-growth` | `/company-cmo-growth`, `/company-seo-cro-planner` | CMO / Growth Lead, SEO & CRO Planner | ~280 | 10 |
+| `exec-csuite` | `/company-ceo-strategist`, `/company-coo-operations` | CEO Strategist, COO Operations | ~240 | 8 |
+| `finance-cfo` | `/company-cfo-finance` | CFO / Unit Economics / FP&A | ~240 | 6 |
+| `sales-gtm` | `/company-sales-gtm-lead`, `/company-revops-cs-lead` | CRO / Outbound / RevOps / Customer Success | ~250 | 9 |
+| `legal-hr-ops` | `/company-legal-compliance-ops`, `/company-hr-people-ops` | Legal Triage, SOC2/GDPR Compliance, HR & SOPs | ~250 | 11 |
 
 ---
 
@@ -158,7 +203,7 @@ last_synced_commit: a1b2c3d
 Keep maps current after commits or worker waves without touching an LLM:
 
 ```bash
-company-os map --incremental
+npx @prabin120/company-os map --incremental
 ```
 
 ---
@@ -176,11 +221,11 @@ Company OS enforces three independent layers—**least-privilege planner rules**
 Test any command or file path deterministically via CLI:
 
 ```bash
-company-os check-cmd "git status"                # exit 0 (allow)
-company-os check-cmd "git commit -m 'feat: x'"   # exit 1 (require_approval)
-company-os check-cmd "git push origin main"      # exit 2 (block)
-company-os check-cmd --file ".env"               # exit 2 (block)
-company-os check-cmd --file ".env.example"       # exit 0 (allow)
+npx @prabin120/company-os check-cmd "git status"                # exit 0 (allow)
+npx @prabin120/company-os check-cmd "git commit -m 'feat: x'"   # exit 1 (require_approval)
+npx @prabin120/company-os check-cmd "git push origin main"      # exit 2 (block)
+npx @prabin120/company-os check-cmd --file ".env"               # exit 2 (block)
+npx @prabin120/company-os check-cmd --file ".env.example"       # exit 0 (allow)
 ```
 
 ---
@@ -189,14 +234,14 @@ company-os check-cmd --file ".env.example"       # exit 0 (allow)
 
 ```bash
 # 1. Scaffold a grounded plan workspace + bounded peer requests
-company-os plan-init billing-v2 \
+npx @prabin120/company-os plan-init billing-v2 \
   --title "Add Billing Webhooks" \
   --lead system-architect \
   --consult cfo-finance,security-reviewer \
   --knowledge billing,auth
 
 # 2. Enforce the <=200-word anti-bloat brief limit for peer consultation
-company-os boardroom-brief \
+npx @prabin120/company-os boardroom-brief \
   --from system-architect \
   --to cfo-finance \
   --task billing-v2 \
@@ -204,11 +249,11 @@ company-os boardroom-brief \
   --knowledge billing
 
 # 3. Validate JSON Schema, disjoint targetFiles per wave, and safety/risk flags
-company-os validate-handoff .company-os/plans/billing-v2/handoff.json --strict
+npx @prabin120/company-os validate-handoff .company-os/plans/billing-v2/handoff.json --strict
 
 # 4. Log token telemetry and inspect planner vs. worker cost savings
-company-os telemetry log --type worker --tier balanced --input-tokens 6000 --output-tokens 1500
-company-os telemetry report
+npx @prabin120/company-os telemetry log --type worker --tier balanced --input-tokens 6000 --output-tokens 1500
+npx @prabin120/company-os telemetry report
 ```
 
 ---
@@ -226,9 +271,9 @@ Install opt-in MCP server configs into `.company-os/connectors/` with zero hardc
 | `crm-hubspot` | `sales-gtm`, `exec-csuite` | `${HUBSPOT_PRIVATE_APP_TOKEN}` |
 
 ```bash
-company-os connectors list
-company-os connectors add stripe-readonly
-company-os connectors remove stripe-readonly
+npx @prabin120/company-os connectors list
+npx @prabin120/company-os connectors add stripe-readonly
+npx @prabin120/company-os connectors remove stripe-readonly
 ```
 
 ---
@@ -238,12 +283,15 @@ company-os connectors remove stripe-readonly
 | Command | Description |
 | --- | --- |
 | `company-os init` | Interactive wizard or flag-driven setup (`--yes`, `--preset`, `--suites`, `--ides`, `--approval`, `--no-fast-path`, `--skip-map`) |
+| `company-os guide [topic]` | Interactive usage guide for this project (`workflow`, `skills`, `presets`, `safety`, `cli`) |
+| `company-os help [topic]` | Quick-start guide with active `/company-*` prompt examples (use `--help` for raw CLI flags) |
+| `company-os sync` | Re-sync vault suites to active IDE `/company-*` folders & adapters (cleans up legacy unprefixed names) |
 | `company-os map [--incremental]` | Deterministic zero-LLM codebase feature map generator and git-diff updater |
 | `company-os enable <suite...>` | Sync suite(s) from `.company-os/suites/` vault into active IDE directories |
 | `company-os disable <suite...>` | Remove suite(s) from active IDE directories (0 idle tokens; `core` cannot be disabled) |
 | `company-os preset <preset-id>` | Apply a starter preset (`build`, `launch`, `board`, `solo-founder`, `minimal`) |
 | `company-os approval <manual\|auto>` | Switch default plan verification mode (hard safety guardrails stay ON) |
-| `company-os status` | Display active IDEs, enabled/dormant suites, idle token budget, and safety mode |
+| `company-os status` | Display active IDEs, enabled/dormant suites, `/company-*` skills, idle tokens & safety mode |
 | `company-os check-cmd <cmd...>` | Evaluate command or `--file <path>` safety policy (`0` allow, `1` approval, `2` block) |
 | `company-os safety-hook` | Stdin JSON `PreToolUse` safety hook for Claude Code and Antigravity (`exit 2` on block) |
 | `company-os plan-init <task-id>` | Scaffold `.company-os/plans/<task-id>/` (`plan.md`, `handoff.json`, and advisory briefs) |
@@ -278,8 +326,8 @@ After running `company-os init`, your repository contains:
 ├── schemas/handoff.schema.json     # JSON Schema Draft 2020-12 contract
 └── adapters/                       # Native manifests for Antigravity, Codex, and Copilot
 .claude-plugin/plugin.json          # Native Claude Code plugin + PreToolUse safety hook
-.claude/skills/                     # Active skills for Claude Code (enabled suites only)
-.agents/skills/                     # Active skills for Antigravity, Cursor, Codex & Copilot
+.claude/skills/company-*/           # Active skills for Claude Code (enabled suites only)
+.agents/skills/company-*/           # Active skills for Antigravity, Cursor, Codex & Copilot
 .cursor/rules/company-os.mdc        # Native Cursor workspace rule
 ```
 
